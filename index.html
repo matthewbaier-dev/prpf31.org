@@ -621,48 +621,43 @@ html:not(.js) .site-name { display: none; }
 .actions { justify-content: flex-start; margin-top: 0.5rem; }
 .btn { border-radius: 999px; padding: 0.6rem 1.6rem; transition: background-color .2s ease, border-color .2s ease, transform .2s ease; }
 .btn:hover { transform: translateY(-1px); }
-.hero-art { width: 100%; max-width: 34rem; justify-self: center; }
 .splice-art { width: 100%; height: auto; display: block; overflow: visible; }
-@media (min-width: 62rem) {
-  .hero-body { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: 3rem; }
-  .hero-art { justify-self: end; }
-}
 @media (max-width: 36rem) {
   :root { --bar-h: 4rem; --logo-w: 10rem; }
 }
 
-/* Hero illustration: a gene's message being edited (splicing) */
-.sa-exon { fill: #001839; }
+/* Splicing animation in PRPF31 Explained; plays once when scrolled into view */
+.sa-exon { fill: #001839; stroke: var(--dia-blue-stroke); stroke-width: 1.5; }
 .sa-e2 .sa-exon { fill: #1F4E7A; }
 .sa-e3 .sa-exon { fill: #3E6F9E; }
-.sa-el { font-family: var(--font-body); font-size: 21px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
-.sa-il { font-family: var(--font-body); font-size: 20px; font-weight: 600; fill: #4A5D6E; text-anchor: middle; opacity: 0; }
-.sa-cap.sa-cap3 { font-weight: 700; fill: #001839; opacity: 0; }
+.splice-fig .sa-el { font-family: var(--font-body); font-size: 21px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
+.splice-fig .sa-il { font-family: var(--font-body); font-size: 20px; font-weight: 600; fill: var(--muted); text-anchor: middle; opacity: 0; }
+.splice-fig .sa-cap.sa-cap3 { font-weight: 700; fill: var(--ink); opacity: 0; }
 .sa-line { fill: none; stroke: #9AABBE; stroke-width: 6; stroke-linecap: round; }
 .sa-loop { fill: none; stroke: #9AABBE; stroke-width: 6; stroke-linecap: round; opacity: 0; }
 .sa-dot { fill: var(--gold); opacity: 0; }
 .sa-glow { fill: #FFFFFF; opacity: 0; }
-.sa-cap { font-family: var(--font-body); font-size: 26px; fill: #4A5D6E; text-anchor: middle; }
+.splice-fig .sa-cap { font-family: var(--font-body); font-size: 26px; fill: var(--muted); text-anchor: middle; }
 .sa-cap2, .sa-cap2b { opacity: 0; }
-.sa-flow { font-family: var(--font-body); font-size: 25px; font-weight: 700; fill: #1F4E7A; text-anchor: middle; }
-.sa-arrow { fill: none; stroke: #1F4E7A; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.sa-sm { font-size: 22px; }
+.splice-fig .sa-flow { font-family: var(--font-body); font-size: 25px; font-weight: 700; fill: var(--link); text-anchor: middle; }
+.sa-arrow { fill: none; stroke: var(--link); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.splice-fig .sa-sm { font-size: 22px; }
 .sa-il, .sa-e1, .sa-e2, .sa-e3 { transform-box: fill-box; }
 .sa-exon, .sa-loop, .sa-line, .sa-dot, .sa-glow, .sa-strand { transform-box: fill-box; }
 .sa-loop { transform-origin: 50% 100%; }
 .sa-dot { transform-origin: 50% 50%; }
-html.motion .hero-art.play .sa-line { animation: saLine 0.6s ease 0.6s both; }
-html.motion .hero-art.play .sa-loop { animation: saLoop 2.2s cubic-bezier(.45,0,.25,1) 0.6s both; }
-html.motion .hero-art.play .sa-dot { animation: saDot 1.8s ease 1.1s both; }
-html.motion .hero-art.play .sa-e2 { animation: saE2 1.1s cubic-bezier(.5,0,.2,1) 2.3s both; }
-html.motion .hero-art.play .sa-e3 { animation: saE3 1.1s cubic-bezier(.5,0,.2,1) 2.3s both; }
-html.motion .hero-art.play .sa-strand { animation: saCenter 0.9s cubic-bezier(.5,0,.2,1) 3.4s both; transform-box: view-box; }
-html.motion .hero-art.play .sa-glow { animation: saGlow 1.6s ease 4.2s both; transform-box: view-box; }
-html.motion .hero-art.play .sa-cap1 { animation: saOut 0.5s ease 2.2s both; }
-html.motion .hero-art.play .sa-cap2 { animation: saIn 0.6s ease 3.6s both; }
-html.motion .hero-art.play .sa-cap2b { animation: saIn 0.6s ease 4.3s both; }
-html.motion .hero-art.play .sa-cap3 { animation: saIn 0.6s ease 5.0s both; }
-html.motion .hero-art.play .sa-il { animation: saLabel 2.2s cubic-bezier(.45,0,.25,1) 0.6s both; }
+html.motion .splice-fig.play .sa-line { animation: saLine 0.6s ease 0.6s both; }
+html.motion .splice-fig.play .sa-loop { animation: saLoop 2.2s cubic-bezier(.45,0,.25,1) 0.6s both; }
+html.motion .splice-fig.play .sa-dot { animation: saDot 1.8s ease 1.1s both; }
+html.motion .splice-fig.play .sa-e2 { animation: saE2 1.1s cubic-bezier(.5,0,.2,1) 2.3s both; }
+html.motion .splice-fig.play .sa-e3 { animation: saE3 1.1s cubic-bezier(.5,0,.2,1) 2.3s both; }
+html.motion .splice-fig.play .sa-strand { animation: saCenter 0.9s cubic-bezier(.5,0,.2,1) 3.4s both; transform-box: view-box; }
+html.motion .splice-fig.play .sa-glow { animation: saGlow 1.6s ease 4.2s both; transform-box: view-box; }
+html.motion .splice-fig.play .sa-cap1 { animation: saOut 0.5s ease 2.2s both; }
+html.motion .splice-fig.play .sa-cap2 { animation: saIn 0.6s ease 3.6s both; }
+html.motion .splice-fig.play .sa-cap2b { animation: saIn 0.6s ease 4.3s both; }
+html.motion .splice-fig.play .sa-cap3 { animation: saIn 0.6s ease 5.0s both; }
+html.motion .splice-fig.play .sa-il { animation: saLabel 2.2s cubic-bezier(.45,0,.25,1) 0.6s both; }
 @keyframes saLabel { 0% { opacity: 0; } 30% { opacity: 1; transform: none; } 70% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-40px); } }
 @keyframes saLine { to { opacity: 0; } }
 @keyframes saLoop { 0% { opacity: 1; transform: scaleY(0.04); } 30% { opacity: 1; transform: scaleY(1); } 70% { opacity: 1; transform: translateY(0) scaleY(1); } 100% { opacity: 0; transform: translateY(-40px) scaleY(1); } }
@@ -761,36 +756,6 @@ html.motion main section.rv.in { opacity: 1; transform: none; }
           <a class="btn btn-secondary" href="#what-is-prpf31">Learn about PRPF31</a>
         </div>
       </div>
-      <div class="hero-art">
-        <svg class="splice-art" viewBox="0 0 520 330" role="img" aria-label="Splicing, the job PRPF31 helps with. Cells copy DNA into RNA, then use the RNA to build proteins, which do most of the work in our bodies. Before the RNA can be used, it is spliced: pieces called introns are cut out and the pieces called exons are joined. PRPF31 is a core part of the machinery that does this." focusable="false">
-          <g class="sa-strand">
-            <path class="sa-loop sa-loop1" d="M132 150 C132 70, 206 70, 206 150"/>
-            <path class="sa-loop sa-loop2" d="M318 150 C318 70, 392 70, 392 150"/>
-            <text class="sa-il sa-il1" x="169" y="58">Intron</text>
-            <text class="sa-il sa-il2" x="355" y="58">Intron</text>
-            <path class="sa-line sa-line1" d="M132 150 H206"/>
-            <path class="sa-line sa-line2" d="M318 150 H392"/>
-            <g class="sa-e1"><rect class="sa-exon" x="20" y="128" width="112" height="44" rx="10"/><text class="sa-el" x="76" y="158">Exon 1</text></g>
-            <g class="sa-e2"><rect class="sa-exon" x="206" y="128" width="112" height="44" rx="10"/><text class="sa-el" x="262" y="158">Exon 2</text></g>
-            <g class="sa-e3"><rect class="sa-exon" x="392" y="128" width="112" height="44" rx="10"/><text class="sa-el" x="448" y="158">Exon 3</text></g>
-            <circle class="sa-dot sa-d1" cx="132" cy="150" r="13"/>
-            <circle class="sa-dot sa-d2" cx="206" cy="150" r="13"/>
-            <circle class="sa-dot sa-d3" cx="318" cy="150" r="13"/>
-            <circle class="sa-dot sa-d4" cx="392" cy="150" r="13"/>
-            <rect class="sa-glow" x="20" y="128" width="40" height="44" rx="10"/>
-          </g>
-          <text class="sa-cap sa-cap1" x="260" y="234">Exons are kept. Introns are cut out.</text>
-          <g class="sa-cap2">
-            <text class="sa-flow" x="126" y="234">DNA</text>
-            <path class="sa-arrow" d="M162 225 H206 M198 218 L207 225 L198 232"/>
-            <text class="sa-flow" x="244" y="234">RNA</text>
-            <path class="sa-arrow" d="M280 225 H324 M316 218 L325 225 L316 232"/>
-            <text class="sa-flow" x="380" y="234">Protein</text>
-          </g>
-          <text class="sa-cap sa-sm sa-cap2b" x="260" y="274">Splicing is essential to making proteins.</text>
-          <text class="sa-cap sa-sm sa-cap3" x="260" y="310">PRPF31 is a core part of the splicing machinery.</text>
-        </svg>
-      </div>
     </div>
   </div>
 </header>
@@ -815,6 +780,37 @@ html.motion main section.rv.in { opacity: 1; transform: none; }
       <figcaption>RP affects the retina at the back of the eye: its light-sensing cells and the support layer beneath them.</figcaption>
     </figure>
     <p>Every cell edits its genetic instructions before using them, a step called splicing. The PRPF31 protein is one of the parts that hold the cell's editing machinery together. Most of us with PRPF31 RP have one copy of the gene that doesn't work, so our cells make less of the protein than they need. The leading explanation for why the retina suffers is that it is one of the busiest tissues in the body. The rest of the body does not seem to be affected.</p>
+    <figure class="dia splice-fig" id="dia-splice-anim">
+      <svg class="splice-art" viewBox="0 74 520 256" role="img" aria-label="Splicing, the job PRPF31 helps with. Cells copy DNA into RNA, then use the RNA to build proteins, which do most of the work in our bodies. Before the RNA can be used, it is spliced: pieces called introns are cut out and the pieces called exons are joined. PRPF31 is a core part of the machinery that does this." focusable="false">
+        <g class="sa-strand">
+          <path class="sa-loop sa-loop1" d="M132 150 C132 92, 206 92, 206 150"/>
+          <path class="sa-loop sa-loop2" d="M318 150 C318 92, 392 92, 392 150"/>
+          <text class="sa-il sa-il1" x="169" y="96">Intron</text>
+          <text class="sa-il sa-il2" x="355" y="96">Intron</text>
+          <path class="sa-line sa-line1" d="M132 150 H206"/>
+          <path class="sa-line sa-line2" d="M318 150 H392"/>
+          <g class="sa-e1"><rect class="sa-exon" x="20" y="128" width="112" height="44" rx="10"/><text class="sa-el" x="76" y="158">Exon 1</text></g>
+          <g class="sa-e2"><rect class="sa-exon" x="206" y="128" width="112" height="44" rx="10"/><text class="sa-el" x="262" y="158">Exon 2</text></g>
+          <g class="sa-e3"><rect class="sa-exon" x="392" y="128" width="112" height="44" rx="10"/><text class="sa-el" x="448" y="158">Exon 3</text></g>
+          <circle class="sa-dot sa-d1" cx="132" cy="150" r="13"/>
+          <circle class="sa-dot sa-d2" cx="206" cy="150" r="13"/>
+          <circle class="sa-dot sa-d3" cx="318" cy="150" r="13"/>
+          <circle class="sa-dot sa-d4" cx="392" cy="150" r="13"/>
+          <rect class="sa-glow" x="20" y="128" width="40" height="44" rx="10"/>
+        </g>
+        <text class="sa-cap sa-cap1" x="260" y="234">Exons are kept. Introns are cut out.</text>
+        <g class="sa-cap2">
+          <text class="sa-flow" x="126" y="234">DNA</text>
+          <path class="sa-arrow" d="M162 225 H206 M198 218 L207 225 L198 232"/>
+          <text class="sa-flow" x="244" y="234">RNA</text>
+          <path class="sa-arrow" d="M280 225 H324 M316 218 L325 225 L316 232"/>
+          <text class="sa-flow" x="380" y="234">Protein</text>
+        </g>
+        <text class="sa-cap sa-sm sa-cap2b" x="260" y="274">Splicing is essential to making proteins.</text>
+        <text class="sa-cap sa-sm sa-cap3" x="260" y="310">PRPF31 is a core part of the splicing machinery.</text>
+        </svg>
+      <figcaption>Splicing in brief: introns are cut out and exons are joined, so the cell can use the message to build a protein. The step-by-step version follows.</figcaption>
+    </figure>
     <figure class="dia" id="dia-splicing">
       <svg viewBox="0 0 440 736" role="img" aria-label="How splicing works, in four steps. 1: a gene is copied. The copy has exons, which are kept, and introns, which are cut out. 2: the cell's editing machine grips both ends of an intron, which folds up into a loop. PRPF31 holds the machine together. 3: the intron loop is cut out and the exons are joined. 4: the cell reads the edited copy to make a protein."><circle class="num" cx="17" cy="17" r="17"/><text class="numt" x="17" y="24" text-anchor="middle">1</text><text class="t b" x="46" y="25" text-anchor="start">The gene is copied</text><rect class="blue" x="1" y="50" width="144" height="34" rx="6"/><text class="s b" x="73" y="74" text-anchor="middle">Exon</text><rect class="intron" x="151" y="50" width="138" height="34" rx="6"/><text class="s b" x="220" y="74" text-anchor="middle">Intron</text><rect class="blue" x="295" y="50" width="144" height="34" rx="6"/><text class="s b" x="367" y="74" text-anchor="middle">Exon</text><text class="s" x="0" y="116" text-anchor="start">Exons are kept. Introns are cut out.</text><circle class="num" cx="17" cy="162" r="17"/><text class="numt" x="17" y="169" text-anchor="middle">2</text><text class="t b" x="46" y="170" text-anchor="start">The intron loops out</text><path class="band-o" d="M186 339C116 197 324 197 254 339"/><path class="band-i" d="M186 339C116 197 324 197 254 339"/><text class="s b" x="220" y="209" text-anchor="middle">Intron</text><rect class="blue" x="1" y="311" width="158" height="34" rx="6"/><text class="s b" x="56" y="335" text-anchor="middle">Exon</text><rect class="blue" x="281" y="311" width="158" height="34" rx="6"/><text class="s b" x="384" y="335" text-anchor="middle">Exon</text><rect class="mach" x="112" y="293" width="216" height="86" rx="16"/><text class="s b" x="220" y="321" text-anchor="middle">Editing machine</text><rect class="gold" x="162" y="331" width="116" height="36" rx="9"/><text class="s b" x="220" y="356" text-anchor="middle">PRPF31</text><text class="s" x="0" y="413" text-anchor="start">The machine grips both ends of the intron.</text><text class="s" x="0" y="441" text-anchor="start">PRPF31 holds the machine together.</text><circle class="num" cx="17" cy="497" r="17"/><text class="numt" x="17" y="504" text-anchor="middle">3</text><text class="t b" x="46" y="505" text-anchor="start">The exons are joined</text><rect class="blue" x="1" y="544" width="120" height="34" rx="6"/><text class="s b" x="61" y="568" text-anchor="middle">Exon</text><rect class="blue" x="121" y="544" width="120" height="34" rx="6"/><text class="s b" x="181" y="568" text-anchor="middle">Exon</text><path class="band-o" d="M270 561a30 30 0 1 0 60 0a30 30 0 1 0 -60 0"/><path class="band-i" d="M270 561a30 30 0 1 0 60 0a30 30 0 1 0 -60 0"/><text class="s b" x="356" y="556" text-anchor="start">Intron</text><text class="s" x="356" y="582" text-anchor="start">removed</text><circle class="num" cx="17" cy="647" r="17"/><text class="numt" x="17" y="654" text-anchor="middle">4</text><text class="t b" x="46" y="655" text-anchor="start">The cell makes protein</text><path class="chain" d="M14.0 704.0 L35.0 716.5 L56.0 719.6 L77.0 710.8 L98.0 696.9 L119.0 688.4 L140.0 691.6 L161.0 704.3 L182.0 716.7 L203.0 719.5 L224.0 710.6 L245.0 696.7 L266.0 688.3"/><circle class="gold" cx="14.0" cy="704.0" r="9"/><circle class="gold" cx="35.0" cy="716.5" r="9"/><circle class="gold" cx="56.0" cy="719.6" r="9"/><circle class="gold" cx="77.0" cy="710.8" r="9"/><circle class="gold" cx="98.0" cy="696.9" r="9"/><circle class="gold" cx="119.0" cy="688.4" r="9"/><circle class="gold" cx="140.0" cy="691.6" r="9"/><circle class="gold" cx="161.0" cy="704.3" r="9"/><circle class="gold" cx="182.0" cy="716.7" r="9"/><circle class="gold" cx="203.0" cy="719.5" r="9"/><circle class="gold" cx="224.0" cy="710.6" r="9"/><circle class="gold" cx="245.0" cy="696.7" r="9"/><circle class="gold" cx="266.0" cy="688.3" r="9"/><text class="s b" x="292" y="712" text-anchor="start">Protein</text></svg>
       <figcaption>Splicing, step by step. With too little PRPF31, the editing machine works less well, and the retina seems to be hit hardest.</figcaption>
@@ -1096,8 +1092,15 @@ html.motion main section.rv.in { opacity: 1; transform: none; }
     }, { rootMargin: '-' + Math.round(bar.offsetHeight) + 'px 0px 0px 0px' }).observe(logo);
   } else if (bar) { bar.classList.add('is-stuck'); }
 
-  var art = document.querySelector('.hero-art');
-  if (art) { art.classList.add('play'); }
+  var art = document.querySelector('.splice-fig');
+  if (art) {
+    if ('IntersectionObserver' in window) {
+      var ao = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { art.classList.add('play'); ao.disconnect(); } });
+      }, { threshold: 0.6 });
+      ao.observe(art);
+    } else { art.classList.add('play'); }
+  }
 
   var root = document.documentElement;
   if (!root.classList.contains('motion') || !('IntersectionObserver' in window)) { return; }
