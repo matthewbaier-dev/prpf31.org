@@ -550,8 +550,24 @@ figure.sim { max-width: none; }
 .sim-pair svg { border-radius: 10px; border: 1px solid var(--rule); }
 .sim-label { font-weight: 700; margin: 0 0 0.4rem; }
 .sim-photo { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 24, 57, 0.14); }
-figcaption .credit { display: block; margin-top: 0.35rem; font-size: 0.95rem; }
 @media (min-width: 36rem) { .sim-pair { grid-template-columns: 1fr 1fr; } }
+.sim-view { position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 24, 57, 0.14); --r: 35.7%; --f: 9%; }
+.sim-view .sim-photo { border-radius: 0; box-shadow: none; }
+.sim-blur, .sim-dark { position: absolute; inset: 0; pointer-events: none; }
+.sim-blur { -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); -webkit-mask-image: radial-gradient(circle at 50% 55%, transparent calc(var(--r) - 6%), #000 calc(var(--r) + 3%)); mask-image: radial-gradient(circle at 50% 55%, transparent calc(var(--r) - 6%), #000 calc(var(--r) + 3%)); }
+.sim-dark { background: radial-gradient(circle at 50% 55%, rgba(3, 5, 9, 0) var(--r), rgba(3, 5, 9, 0.97) calc(var(--r) + var(--f))); }
+html:not(.js) .sim-control { display: none; }
+.sim-control { margin-top: 0.9rem; }
+.sim-control label { display: block; font-weight: 700; margin-bottom: 0.15rem; }
+.sim-range-row { display: flex; align-items: center; gap: 0.75rem; font-weight: 600; color: var(--muted); }
+#sim-range { flex: 1; min-width: 0; height: 2.75rem; margin: 0; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; }
+#sim-range::-webkit-slider-runnable-track { height: 0.6rem; border-radius: 999px; background: linear-gradient(90deg, #9CC3E6, #1F4E7A); }
+#sim-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 1.9rem; height: 1.9rem; margin-top: -0.65rem; border-radius: 50%; background: #FFFFFF; border: 3px solid #001839; box-shadow: 0 2px 6px rgba(0, 24, 57, 0.3); }
+#sim-range::-moz-range-track { height: 0.6rem; border-radius: 999px; background: linear-gradient(90deg, #9CC3E6, #1F4E7A); }
+#sim-range::-moz-range-thumb { width: 1.9rem; height: 1.9rem; border-radius: 50%; background: #FFFFFF; border: 3px solid #001839; box-shadow: 0 2px 6px rgba(0, 24, 57, 0.3); }
+#sim-range:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 999px; }
+.sim-level { margin: 0.2rem 0 0; font-weight: 700; color: var(--ink); }
+@media (prefers-color-scheme: dark) { #sim-range::-webkit-slider-thumb { border-color: #FDCB72; } #sim-range::-moz-range-thumb { border-color: #FDCB72; } }
 @media (max-width: 30rem) {
   body { font-size: 1.2rem; }
   .textsize-label { display: none; }
@@ -707,6 +723,7 @@ html.motion main section.rv.in { opacity: 1; transform: none; }
           <ul class="group-list" id="menu-about" aria-labelledby="menu-about-label">
             <li><a href="#what-is-prpf31">PRPF31 Explained</a></li>
             <li><a href="#symptoms">Symptoms</a></li>
+            <li><a href="what-rp-can-look-like/">What RP Can Look Like</a></li>
             <li><a href="#inheritance">Inheritance</a></li>
           </ul>
         </div>
@@ -735,6 +752,9 @@ html.motion main section.rv.in { opacity: 1; transform: none; }
             <li><a href="#community">Our Private Group</a></li>
             <li><a href="#about">About Us</a></li>
           </ul>
+        </div>
+        <div class="menu-group menu-single">
+          <a class="group-link" href="learn/">Learn</a>
         </div>
         <div class="menu-group menu-single">
           <a class="group-link" href="#faq">Questions</a>
@@ -770,6 +790,14 @@ html.motion main section.rv.in { opacity: 1; transform: none; }
       <li><strong>Uncover.</strong> Clinical trials and cutting-edge research.</li>
       <li><strong>Unite.</strong> Support and resources from people living with PRPF31.</li>
     </ul>
+  </section>
+
+  <section id="academy" aria-labelledby="academy-h">
+    <h2 id="academy-h">PRPF31 Academy</h2>
+    <p>Want to understand the science behind PRPF31 RP? PRPF31 Academy is our free step-by-step course, from the basics of biology to the treatments being developed. It takes about 8 hours at your own pace and needs no science background.</p>
+    <div class="cta-row">
+      <a class="btn btn-solid" href="learn/">Start the course</a>
+    </div>
   </section>
 
   <section id="what-is-prpf31" aria-labelledby="what-h">
@@ -828,11 +856,24 @@ html.motion main section.rv.in { opacity: 1; transform: none; }
     </ul>
     <figure class="dia sim" id="dia-tunnel">
       <div class="sim-pair">
-        <div><p class="sim-label">Full Side Vision</p><picture><source type="image/webp" srcset="assets/img/crossing-full.webp"><img class="sim-photo" src="assets/img/crossing-full.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="A street crossing seen from the curb. A zebra crosswalk leads to a shop front. A cyclist and a car approach from the left, and a blue tram approaches from the right."></picture></div>
-        <div><p class="sim-label">Narrowed Side Vision</p><picture><source type="image/webp" srcset="assets/img/crossing-tunnel.webp"><img class="sim-photo" src="assets/img/crossing-tunnel.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="The same crossing with narrowed side vision. Only the crosswalk and the shop front ahead can be seen. The cyclist, the car and the tram are lost in darkness at the edges."></picture></div>
+        <div><p class="sim-label">Full Side Vision</p><picture><source type="image/webp" srcset="assets/img/crossing-day.webp"><img class="sim-photo" src="assets/img/crossing-day.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="A street crossing seen from the curb. Three short bollards stand at the start of a zebra crosswalk that leads to a shop front. A cyclist and a car approach from the left and a blue tram approaches from the right."></picture></div>
+        <div>
+          <p class="sim-label">Narrowed Side Vision</p>
+          <div class="sim-view" id="sim-view">
+            <picture><source type="image/webp" srcset="assets/img/crossing-day.webp"><img class="sim-photo" src="assets/img/crossing-day.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="The same crossing with narrowed side vision. The edges are dark, so the cyclist, the car, the tram and the bollards at the sides are hard or impossible to see. The slider below changes how much side vision is lost."></picture>
+            <div class="sim-blur" aria-hidden="true"></div>
+            <div class="sim-dark" aria-hidden="true"></div>
+          </div>
+          <div class="sim-control">
+            <label for="sim-range">Side vision loss</label>
+            <div class="sim-range-row"><span aria-hidden="true">Less</span><input type="range" id="sim-range" min="0" max="100" step="1" value="50" aria-valuetext="Moderate loss: the traffic and the bollards at the sides are hard or impossible to see"><span aria-hidden="true">More</span></div>
+            <p class="sim-level" id="sim-level" aria-hidden="true">Moderate loss</p>
+          </div>
+        </div>
       </div>
-      <figcaption>A simulated view. As side vision narrows, a crossing can look clear while a tram, a car and a cyclist approach unseen from the sides. <span class="credit">AI-generated illustration.</span></figcaption>
+      <figcaption>Losing side vision hides the traffic.</figcaption>
     </figure>
+    <p>Our page <a href="what-rp-can-look-like/">What RP Can Look Like</a> has more examples, including how a cataract adds to the picture.</p>
     <p>The pace varies widely, even within one family, and when symptoms start can depend partly on the type of PRPF31 change.</p>
     <p>RP can also bring <a href="https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/retinitis-pigmentosa">cataracts and swelling in the retina</a>. Both can be treated, which is one reason regular check-ups matter.</p>
   </section>
@@ -1109,6 +1150,34 @@ html.motion main section.rv.in { opacity: 1; transform: none; }
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
   document.querySelectorAll('main section').forEach(function (s) { s.classList.add('rv'); io.observe(s); });
+})();
+</script>
+<script>
+(function () {
+  var range = document.getElementById('sim-range');
+  var view = document.getElementById('sim-view');
+  var level = document.getElementById('sim-level');
+  if (!range || !view || !level) { return; }
+  var levels = [
+    [15, 'Little loss', 'the whole scene is visible'],
+    [35, 'Mild loss', 'the edges are dimmer but the traffic is still visible'],
+    [65, 'Moderate loss', 'the traffic and the bollards at the sides are hard or impossible to see'],
+    [100, 'Severe loss', 'only a small area straight ahead is visible']
+  ];
+  function update() {
+    var v = Number(range.value);
+    var r = 6 + 84 * Math.pow(1 - v / 100, 1.5);
+    view.style.setProperty('--r', r.toFixed(1) + '%');
+    for (var i = 0; i < levels.length; i++) {
+      if (v <= levels[i][0]) {
+        level.textContent = levels[i][1];
+        range.setAttribute('aria-valuetext', levels[i][1] + ': ' + levels[i][2]);
+        break;
+      }
+    }
+  }
+  range.addEventListener('input', update);
+  update();
 })();
 </script>
 </body>

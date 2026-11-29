@@ -1,0 +1,57 @@
+/* PRPF31.org vision simulations: side vision loss, night blindness and cataract glare. */
+.sim-scene { margin: 1.5rem 0 1.75rem; }
+.sim-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.sim-pair { display: grid; gap: 1.25rem 1.5rem; }
+@media (min-width: 40rem) { .sim-pair { grid-template-columns: 1fr 1fr; } }
+.sim-label { font-weight: 700; font-size: 1.15rem; margin: 0 0 0.4rem; }
+.sim-photo { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: var(--shadow); }
+.sim-view { position: relative; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); background: #000; --r: 35.7%; --f: 9%; --cx: 50%; --cy: 55%; }
+.sim-view .sim-photo { border-radius: 0; box-shadow: none; }
+.sim-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+
+/* Day or night picture */
+.sim-scene:not(.is-night) .night, .sim-scene.is-night .day { display: none !important; }
+
+/* Side vision loss: dark, softly blurred edge */
+.sim-blur { -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); -webkit-mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r) - 6%), #000 calc(var(--r) + 3%)); mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r) - 6%), #000 calc(var(--r) + 3%)); }
+.sim-dark { background: radial-gradient(circle at var(--cx) var(--cy), rgba(0, 0, 0, 0) var(--r), rgba(0, 0, 0, 0.97) calc(var(--r) + var(--f))); }
+
+/* Night blindness on the RP side: dark tones sink into black, lights spread a little */
+.sim-view .sim-nightbase { filter: url(#rp-night); }
+.sim-bloom { filter: url(#rp-night) contrast(3) brightness(0.8) blur(10px); mix-blend-mode: screen; opacity: 0.55; }
+
+/* Cataract: glare spreads out from bright areas, the rest of the scene is dazzled darker, the centre blurs */
+.sim-cblur, .sim-glare { display: none; }
+.sim-view.is-cataract .sim-base { filter: brightness(0.6) contrast(0.92) blur(0.8px); }
+.sim-view.is-cataract .sim-nightbase { filter: url(#rp-night) brightness(0.85) blur(0.8px); }
+.sim-view.is-cataract .sim-cblur { display: block; filter: brightness(0.6) contrast(0.92) blur(4px); -webkit-mask-image: radial-gradient(circle at var(--cx) var(--cy), #000 0%, #000 12%, transparent 38%); mask-image: radial-gradient(circle at var(--cx) var(--cy), #000 0%, #000 12%, transparent 38%); }
+.sim-view.is-cataract .sim-cblur.night { filter: url(#rp-night) brightness(0.85) blur(4px); }
+.sim-view.is-cataract .sim-glare { display: block; filter: url(#cat-glare); mix-blend-mode: screen; opacity: 1; }
+.sim-view.is-cataract .sim-glare.night { opacity: 1; }
+.sim-view.is-cataract .sim-bloom { opacity: 0.35; }
+
+/* Controls */
+html:not(.js) .sim-control { display: none; }
+.sim-control { margin-top: 0.9rem; }
+.sim-control-label { display: block; font-weight: 700; margin-bottom: 0.15rem; }
+.sim-range-row { display: flex; align-items: center; gap: 0.75rem; font-weight: 600; color: var(--muted); }
+.sim-range { flex: 1; min-width: 0; height: 2.75rem; margin: 0; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.sim-range::-webkit-slider-runnable-track { height: 0.6rem; border-radius: 999px; background: linear-gradient(90deg, #9CC3E6, #1F4E7A); }
+.sim-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 1.9rem; height: 1.9rem; margin-top: -0.65rem; border-radius: 50%; background: #FFFFFF; border: 3px solid #001839; box-shadow: 0 2px 6px rgba(0, 24, 57, 0.3); }
+.sim-range::-moz-range-track { height: 0.6rem; border-radius: 999px; background: linear-gradient(90deg, #9CC3E6, #1F4E7A); }
+.sim-range::-moz-range-thumb { width: 1.9rem; height: 1.9rem; border-radius: 50%; background: #FFFFFF; border: 3px solid #001839; box-shadow: 0 2px 6px rgba(0, 24, 57, 0.3); }
+.sim-range:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 999px; }
+.sim-level { margin: 0.2rem 0 0; font-weight: 700; color: var(--ink); }
+.sim-checks { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; margin-top: 0.8rem; }
+.sim-check { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3rem; padding: 0.35rem 1.1rem 0.35rem 0.7rem; border: 2px solid var(--rule); border-radius: 999px; font-weight: 700; cursor: pointer; }
+.sim-check input { width: 1.5rem; height: 1.5rem; margin: 0; accent-color: #1F4E7A; cursor: pointer; }
+.sim-check:has(input:checked) { border-color: var(--gold); background: var(--tint-gold); }
+.sim-check:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+.sim-check input:focus-visible { outline: none; }
+.sim-night-control { margin-top: 1rem; }
+.sim-scene:not(.is-night) .sim-night-control { display: none; }
+@media (prefers-color-scheme: dark) {
+  .sim-range::-webkit-slider-thumb { border-color: #FDCB72; }
+  .sim-range::-moz-range-thumb { border-color: #FDCB72; }
+  .sim-check input { accent-color: #FDCB72; }
+}
