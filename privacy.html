@@ -7,30 +7,34 @@
 <meta name="description" content="How PRPF31.org handles information about visitors and members.">
 <link rel="canonical" href="https://prpf31.org/privacy.html">
 <link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 700; font-display: swap; src: url("assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Newsreader"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("assets/fonts/newsreader-latin-opsz-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("assets/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2"); }
 :root {
-  --bg: #f3f6f4; --ink: #0b232b; --muted: #33474d; --link: #1d5546; --rule: #bfd0ca; --focus: #1d5546;
-  --hero-bg: #012631; --hero-ink: #f8f4e9; --hero-sage: #a2d1bc; --hero-gold: #f0c879;
+  --bg: #F2F5F9; --ink: #0E1E33; --muted: #4A5D6E; --link: #1F4E7A; --rule: #C3D0DF; --focus: #1F4E7A;
+  --hero-bg: #001839; --hero-ink: #F8F4E9; --hero-blue: #9CC3E6; --hero-gold: #FDCB72;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #071b22; --ink: #eef2ef; --muted: #bfcdc9; --link: #a9d8c3; --rule: #26464f; --focus: #f0c879; color-scheme: dark; }
+  :root { --bg: #04111F; --ink: #EEF2F7; --muted: #B9C7D6; --link: #9CC3E6; --rule: #22395A; --focus: #FDCB72; color-scheme: dark; }
 }
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Atkinson Hyperlegible", "Verdana", "Segoe UI", system-ui, sans-serif; font-size: 1.25rem; line-height: 1.6; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; font-size: 1.3rem; line-height: 1.65; -webkit-font-smoothing: antialiased; }
 a { color: var(--link); text-underline-offset: 0.18em; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
 header { background: var(--hero-bg); border-bottom: 4px solid var(--hero-gold); }
 header a { color: var(--hero-ink); font-weight: 700; text-decoration: none; }
-header a span { color: var(--hero-sage); }
+header a span { color: var(--hero-blue); }
+header a { display: inline-flex; align-items: center; }
+.site-icon { width: 2rem; height: 2rem; flex: none; margin-right: 0.5rem; }
 .wrap { max-width: 46.5rem; margin-inline: auto; padding-inline: 1.25rem; }
 header .wrap { padding-block: 1rem; }
 main { padding-block: 2rem 3rem; }
-h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 1.5rem; }
+h1, h2 { font-family: "Newsreader", Georgia, serif; font-weight: 600; letter-spacing: -0.015em; }
+h1 { font-size: 2.6rem; line-height: 1.15; margin: 0 0 1.5rem; }
 h2 { font-size: 1.5rem; line-height: 1.25; margin: 2rem 0 0.75rem; }
 p { margin: 0 0 1rem; }
 .fine { font-size: 0.95rem; color: var(--muted); margin-top: 2.5rem; }
@@ -38,13 +42,13 @@ footer { border-top: 1px solid var(--rule); padding-block: 2rem 2.5rem; font-siz
 </style>
 </head>
 <body>
-<header><div class="wrap"><a href="index.html">PRPF31<span>.org</span></a></div></header>
+<header><div class="wrap"><a href="index.html"><img class="site-icon" src="assets/logo-icon.svg" width="32" height="32" alt="">PRPF31<span>.org</span></a></div></header>
 <main class="wrap">
   <h1>Privacy</h1>
   <p>PRPF31.org is run by patients for patients and families. We collect as little information as we can and never sell it.</p>
 
   <h2>This Website</h2>
-  <p>This site uses no cookies, no analytics and no advertising trackers. Its text, fonts and images are all served from this site. If you choose a larger text size, that choice is saved only in your own browser.</p>
+  <p>This site uses no cookies, no analytics and no advertising trackers. Its text, fonts and images are all served from this site.</p>
   <p>The site is hosted on GitHub Pages. Like most web hosts, GitHub may record visitors' IP addresses for security purposes, as described in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</p>
 
   <h2>Our Facebook Group</h2>

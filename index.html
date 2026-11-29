@@ -15,14 +15,21 @@
 <meta property="og:image" content="https://prpf31.org/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="PRPF31 Patient Community: a DNA double helix inside a green and gold ring with a rising sun, beside the words PRPF31 Patient Community.">
+<meta property="og:image:alt" content="The PRPF31 logo on midnight navy: an eye whose iris holds a DNA double helix and a golden sunburst, above the word PRPF31.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script>document.documentElement.classList.add('js');</script>
-<link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+document.documentElement.classList.add('js');
+(function () {
+  var r = document.documentElement;
+  if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) { r.classList.add('motion'); }
+})();
+</script>
+<link rel="preload" href="assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -218,68 +225,68 @@
 }
 </script>
 <style>
-@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 700; font-display: swap; src: url("assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); }
-/* Layout: one calm reading column on a pale sage ground, opened by a deep-navy band where the emblem rises like the logo's sunrise. Built for low vision first. */
+@font-face { font-family: "Newsreader"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("assets/fonts/newsreader-latin-opsz-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("assets/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2"); }
+/* Layout: one calm reading column on a pale blue ground, opened by a midnight-navy band that carries the eye logo. Built for low vision first. */
 :root {
-  --bg: #f3f6f4;
-  --panel: #e3ece8;
-  --ink: #0b232b;
-  --muted: #33474d;
-  --link: #1d5546;
-  --rule: #bfd0ca;
-  --marker: #0b232b;
-  --marker-ink: #f8f4e9;
-  --focus: #1d5546;
-  --dia-sage-fill: #d6e9e0;
-  --dia-sage-stroke: #1d5546;
-  --dia-gold-fill: #f6e2b4;
-  --dia-gold-stroke: #8a5a10;
-  --dia-off: #dfe5e2;
-  --hero-bg: #012631;
-  --hero-ink: #f8f4e9;
-  --hero-muted: #c9d9d4;
-  --hero-sage: #a2d1bc;
-  --hero-gold: #f0c879;
-  --font: "Atkinson Hyperlegible", "Verdana", "Segoe UI", system-ui, sans-serif;
+  --bg: #F2F5F9;
+  --panel: #E3EAF3;
+  --ink: #0E1E33;
+  --muted: #4A5D6E;
+  --link: #1F4E7A;
+  --rule: #C3D0DF;
+  --marker: #0E1E33;
+  --marker-ink: #F8F4E9;
+  --focus: #1F4E7A;
+  --dia-blue-fill: #D9E6F3;
+  --dia-blue-stroke: #1F4E7A;
+  --dia-gold-fill: #FBE6BC;
+  --dia-gold-stroke: #8A5A10;
+  --dia-off: #DFE5EC;
+  --hero-bg: #001839;
+  --hero-ink: #F8F4E9;
+  --hero-muted: #C5D3E3;
+  --hero-blue: #9CC3E6;
+  --hero-gold: #FDCB72;
+  --font: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
   --measure: 44rem;
   --page: 70rem;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #071b22;
-    --panel: #0e2c35;
-    --ink: #eef2ef;
-    --muted: #bfcdc9;
-    --link: #a9d8c3;
-    --rule: #26464f;
-    --marker: #f0c879;
-    --marker-ink: #0a2b35;
-    --focus: #f0c879;
-    --dia-sage-fill: #1c4741;
-    --dia-sage-stroke: #a9d8c3;
-    --dia-gold-fill: #4d3d16;
-    --dia-gold-stroke: #f0c879;
-    --dia-off: #1a333b;
+    --bg: #04111F;
+    --panel: #0B2340;
+    --ink: #EEF2F7;
+    --muted: #B9C7D6;
+    --link: #9CC3E6;
+    --rule: #22395A;
+    --marker: #FDCB72;
+    --marker-ink: #001839;
+    --focus: #FDCB72;
+    --dia-blue-fill: #143457;
+    --dia-blue-stroke: #9CC3E6;
+    --dia-gold-fill: #4D3D16;
+    --dia-gold-stroke: #FDCB72;
+    --dia-off: #172B44;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #071b22;
-  --panel: #0e2c35;
-  --ink: #eef2ef;
-  --muted: #bfcdc9;
-  --link: #a9d8c3;
-  --rule: #26464f;
-  --marker: #f0c879;
-  --marker-ink: #0a2b35;
-  --focus: #f0c879;
-  --dia-sage-fill: #1c4741;
-  --dia-sage-stroke: #a9d8c3;
-  --dia-gold-fill: #4d3d16;
-  --dia-gold-stroke: #f0c879;
-  --dia-off: #1a333b;
+  --bg: #04111F;
+  --panel: #0B2340;
+  --ink: #EEF2F7;
+  --muted: #B9C7D6;
+  --link: #9CC3E6;
+  --rule: #22395A;
+  --marker: #FDCB72;
+  --marker-ink: #001839;
+  --focus: #FDCB72;
+  --dia-blue-fill: #143457;
+  --dia-blue-stroke: #9CC3E6;
+  --dia-gold-fill: #4D3D16;
+  --dia-gold-stroke: #FDCB72;
+  --dia-off: #172B44;
   color-scheme: dark;
 }
 
@@ -314,20 +321,36 @@ strong { font-weight: 700; }
 .wrap { max-width: var(--page); margin-inline: auto; padding-inline: 1.25rem; }
 main.wrap, footer .wrap { max-width: calc(var(--measure) + 2.5rem); }
 
-/* Hero band: the same deep navy in both themes, so the emblem always sits on its own ground */
+/* Masthead: white in light mode so the full-colour logo sits on a light ground; midnight navy with the reversed logo in dark mode, to spare light-sensitive eyes */
 .hero {
   background: var(--hero-bg);
   color: var(--hero-ink);
   border-bottom: 4px solid var(--hero-gold);
 }
-.hero a { color: var(--hero-sage); }
-.hero :focus-visible { outline-color: var(--hero-gold); }
+.hero {
+  --hero-bg: #FFFFFF; --hero-ink: #0E1E33; --hero-muted: #4A5D6E; --hero-blue: #1F4E7A; --hero-focus: #1F4E7A;
+  --cta-bg: #001839; --cta-ink: #F8F4E9; --cta-hover: #1F4E7A; --ghost-hover: rgba(0, 24, 57, 0.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero {
+    --hero-bg: #001839; --hero-ink: #F8F4E9; --hero-muted: #C5D3E3; --hero-blue: #9CC3E6; --hero-focus: #FDCB72;
+    --cta-bg: #FDCB72; --cta-ink: #001839; --cta-hover: #FEDC9A; --ghost-hover: rgba(248, 244, 233, 0.12);
+  }
+}
+:root[data-theme="dark"] .hero {
+  --hero-bg: #001839; --hero-ink: #F8F4E9; --hero-muted: #C5D3E3; --hero-blue: #9CC3E6; --hero-focus: #FDCB72;
+  --cta-bg: #FDCB72; --cta-ink: #001839; --cta-hover: #FEDC9A; --ghost-hover: rgba(248, 244, 233, 0.12);
+}
+.hero a { color: var(--hero-blue); }
+.hero :focus-visible { outline-color: var(--hero-focus); }
 .topbar {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end;
   gap: 0.75rem 1.5rem; padding-block: 0.5rem 1rem;
 }
 .site-name { font-weight: 700; font-size: 1.1rem; letter-spacing: 0.01em; color: var(--hero-ink) !important; text-decoration: none; }
-.site-name span { color: var(--hero-sage); }
+.site-name { display: inline-flex; align-items: center; }
+.site-icon { width: 2rem; height: 2rem; flex: none; margin-right: 0.5rem; }
+.site-name span { color: var(--hero-blue); }
 .textsize { display: flex; align-items: center; gap: 0.5rem; font-size: 1rem; color: var(--hero-muted); }
 .textsize button {
   font: inherit; font-weight: 700; color: var(--hero-ink);
@@ -339,7 +362,7 @@ main.wrap, footer .wrap { max-width: calc(var(--measure) + 2.5rem); }
 .textsize button[aria-pressed="true"] { background: var(--hero-ink); color: var(--hero-bg); border-color: var(--hero-ink); }
 
 .hero-body { display: grid; gap: 1.5rem; padding-block: 1rem 3rem; justify-items: center; text-align: center; }
-.emblem { width: 15rem; max-width: 70%; margin-inline: auto; display: block; }
+.emblem { width: 21rem; max-width: 80%; margin-inline: auto; display: block; }
 h1 {
   font-size: clamp(2.75rem, 1.6rem + 4.5vw, 4rem);
   line-height: 1.05; margin: 0; text-wrap: balance; letter-spacing: -0.01em;
@@ -351,10 +374,10 @@ h1 {
   min-height: 3.25rem; padding: 0.6rem 1.4rem; border-radius: 8px;
   font-weight: 700; font-size: 1.15rem; text-decoration: none; line-height: 1.25;
 }
-.btn-primary { background: var(--hero-gold); color: var(--hero-bg) !important; border: 2px solid var(--hero-gold); }
+.btn-primary { background: var(--cta-bg); color: var(--cta-ink) !important; border: 2px solid var(--cta-bg); }
 .btn-secondary { color: var(--hero-ink) !important; border: 2px solid var(--hero-ink); }
-.btn-primary:hover { background: #f6d896; }
-.btn-secondary:hover { background: rgba(248, 244, 233, 0.12); }
+.btn-primary:hover { background: var(--cta-hover); border-color: var(--cta-hover); }
+.btn-secondary:hover { background: var(--ghost-hover); }
 
 /* Site bar: the section menu, pinned to the top while reading.
    Narrow: one Menu button opens a panel. Wide: one dropdown per theme.
@@ -501,7 +524,7 @@ figure.dia figcaption { margin-top: 0.875rem; font-size: 1.125rem; line-height: 
 .dia .s { font-size: 21px; }
 .dia .b { font-weight: 700; }
 .dia .box { fill: var(--panel); stroke: var(--rule); stroke-width: 2; }
-.dia .sage { fill: var(--dia-sage-fill); stroke: var(--dia-sage-stroke); stroke-width: 2; }
+.dia .blue { fill: var(--dia-blue-fill); stroke: var(--dia-blue-stroke); stroke-width: 2; }
 .dia .gold { fill: var(--dia-gold-fill); stroke: var(--dia-gold-stroke); stroke-width: 2.5; }
 .dia .off { fill: var(--dia-off); stroke: var(--muted); stroke-width: 2; stroke-dasharray: 5 4; }
 .dia .track { fill: var(--panel); stroke: var(--rule); stroke-width: 2; }
@@ -511,7 +534,7 @@ figure.dia figcaption { margin-top: 0.875rem; font-size: 1.125rem; line-height: 
 .dia .dash { stroke-dasharray: 6 5; }
 .dia .ah { fill: var(--muted); }
 .dia .eyeball { fill: var(--panel); stroke: var(--muted); stroke-width: 2.5; }
-.dia .lens { fill: var(--dia-sage-fill); stroke: var(--dia-sage-stroke); stroke-width: 2; }
+.dia .lens { fill: var(--dia-blue-fill); stroke: var(--dia-blue-stroke); stroke-width: 2; }
 .dia .retina { fill: none; stroke: var(--dia-gold-stroke); stroke-width: 10; stroke-linecap: round; }
 .dia .ray { fill: none; stroke: var(--dia-gold-stroke); stroke-width: 1.75; stroke-dasharray: 5 5; }
 .dia .zoom { fill: none; stroke: var(--ink); stroke-width: 2.5; }
@@ -526,13 +549,148 @@ figure.sim { max-width: none; }
 .sim-pair { display: grid; gap: 1rem 1.25rem; }
 .sim-pair svg { border-radius: 10px; border: 1px solid var(--rule); }
 .sim-label { font-weight: 700; margin: 0 0 0.4rem; }
+.sim-photo { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 24, 57, 0.14); }
+figcaption .credit { display: block; margin-top: 0.35rem; font-size: 0.95rem; }
 @media (min-width: 36rem) { .sim-pair { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 30rem) {
   body { font-size: 1.2rem; }
   .textsize-label { display: none; }
-  .emblem { width: 12rem; }
+  .emblem { width: 15rem; }
   .btn { width: 100%; }
 }
+
+/* ===== Redesign (Nov 2026): typography, corner logo, scroll motion ===== */
+:root {
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-head: "Newsreader", "Georgia", "Times New Roman", serif;
+  --font: var(--font-body);
+  --bar-h: 4.75rem;
+  --logo-w: 12rem;
+  --gold: #F2AE49;
+}
+body { font-family: var(--font-body); font-size: 1.3rem; line-height: 1.65; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, .lead { font-family: var(--font-head); }
+h1 { font-weight: 600; letter-spacing: -0.022em; font-size: clamp(3rem, 1.6rem + 5vw, 5.25rem); line-height: 1.02; font-variation-settings: "opsz" 60; }
+h2 { font-weight: 600; letter-spacing: -0.015em; font-size: clamp(1.85rem, 1.35rem + 1.6vw, 2.5rem); line-height: 1.12; font-variation-settings: "opsz" 48; }
+h3 { font-weight: 600; letter-spacing: -0.005em; font-size: 1.4rem; }
+.lead { font-weight: 500; font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.85rem); line-height: 1.3; letter-spacing: -0.01em; }
+strong { font-weight: 700; }
+.dia text { font-family: var(--font-body); }
+
+/* The top of the page is always light, with the full-colour logo in the corner */
+.sitebar, .hero {
+  --hero-bg: #FFFFFF; --hero-ink: #0E1E33; --hero-muted: #4A5D6E; --hero-blue: #1F4E7A; --hero-focus: #1F4E7A; --hero-gold: #F2AE49;
+  --cta-bg: #001839; --cta-ink: #F8F4E9; --cta-hover: #1F4E7A; --ghost-hover: rgba(0, 24, 57, 0.06);
+}
+:root[data-theme] .sitebar, :root[data-theme] .hero { --hero-bg: #FFFFFF; --hero-ink: #0E1E33; --hero-muted: #4A5D6E; --hero-blue: #1F4E7A; --hero-focus: #1F4E7A; --cta-bg: #001839; --cta-ink: #F8F4E9; --cta-hover: #1F4E7A; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero, :root:not([data-theme="light"]) .sitebar {
+    --hero-bg: #FFFFFF; --hero-ink: #0E1E33; --hero-muted: #4A5D6E; --hero-blue: #1F4E7A; --hero-focus: #1F4E7A;
+    --cta-bg: #001839; --cta-ink: #F8F4E9; --cta-hover: #1F4E7A; --ghost-hover: rgba(0, 24, 57, 0.06);
+  }
+}
+.sitebar { background: transparent; box-shadow: none; transition: background-color .25s ease, box-shadow .25s ease; }
+.sitebar-inner { min-height: var(--bar-h); }
+.sitebar.is-stuck { background: #FFFFFF; box-shadow: 0 1px 0 rgba(0, 24, 57, 0.08), 0 8px 24px rgba(0, 24, 57, 0.08); }
+.site-name { opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s; font-family: var(--font-body); }
+.sitebar.is-stuck .site-name { opacity: 1; visibility: visible; transform: none; transition: opacity .25s ease, transform .25s ease, visibility 0s; }
+html:not(.js) .site-name { display: none; }
+.sitebar :focus-visible { outline-color: #1F4E7A; }
+.menu-toggle { border-color: rgba(0, 24, 57, 0.35); }
+.menu-panel { background: #FFFFFF; border-bottom-color: var(--gold); box-shadow: 0 12px 28px rgba(0, 24, 57, 0.12); }
+.group-label { color: #8A5A10; }
+@container (min-width: 66rem) {
+  .menu-panel { box-shadow: none; background: none; }
+  .group-toggle:hover, .group-toggle[aria-expanded="true"], .sitebar .group-link:hover { background: rgba(0, 24, 57, 0.06); }
+  .group-list { background: #FFFFFF; border: 1px solid rgba(0, 24, 57, 0.14); border-top: 3px solid var(--gold); box-shadow: 0 16px 40px rgba(0, 24, 57, 0.14); }
+  .sitebar .group-list a:hover { background: rgba(0, 24, 57, 0.06); }
+}
+
+.hero { border-bottom: 0; background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 70%, #F4F7FB 100%); position: relative; margin-top: calc(-1 * var(--bar-h)); }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, #001839 0%, #1F4E7A 45%, var(--gold) 100%); }
+.hero-wrap { position: relative; }
+.brand { position: absolute; z-index: 19; top: 0.6rem; left: 1.25rem; display: block; line-height: 0; border-radius: 10px; }
+.brand-logo { width: var(--logo-w); height: auto; display: block; }
+.topbar { position: absolute; top: calc(var(--bar-h) + 0.75rem); right: 1.25rem; padding: 0; }
+.hero-body {
+  display: grid; gap: 2rem; justify-items: start; text-align: left; align-items: center;
+  padding-block: calc(var(--logo-w) * 0.76 + 2.75rem) 4rem;
+}
+.hero-text { display: grid; gap: 1.25rem; justify-items: start; }
+.eyebrow { margin: 0; font-size: 1.05rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1F4E7A; }
+.actions { justify-content: flex-start; margin-top: 0.5rem; }
+.btn { border-radius: 999px; padding: 0.6rem 1.6rem; transition: background-color .2s ease, border-color .2s ease, transform .2s ease; }
+.btn:hover { transform: translateY(-1px); }
+.hero-art { width: 100%; max-width: 34rem; justify-self: center; }
+.splice-art { width: 100%; height: auto; display: block; overflow: visible; }
+@media (min-width: 62rem) {
+  .hero-body { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: 3rem; }
+  .hero-art { justify-self: end; }
+}
+@media (max-width: 36rem) {
+  :root { --bar-h: 4rem; --logo-w: 10rem; }
+}
+
+/* Hero illustration: a gene's message being edited (splicing) */
+.sa-exon { fill: #001839; }
+.sa-e2 .sa-exon { fill: #1F4E7A; }
+.sa-e3 .sa-exon { fill: #3E6F9E; }
+.sa-el { font-family: var(--font-body); font-size: 21px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
+.sa-il { font-family: var(--font-body); font-size: 20px; font-weight: 600; fill: #4A5D6E; text-anchor: middle; opacity: 0; }
+.sa-cap.sa-cap3 { font-weight: 700; fill: #001839; opacity: 0; }
+.sa-line { fill: none; stroke: #9AABBE; stroke-width: 6; stroke-linecap: round; }
+.sa-loop { fill: none; stroke: #9AABBE; stroke-width: 6; stroke-linecap: round; opacity: 0; }
+.sa-dot { fill: var(--gold); opacity: 0; }
+.sa-glow { fill: #FFFFFF; opacity: 0; }
+.sa-cap { font-family: var(--font-body); font-size: 26px; fill: #4A5D6E; text-anchor: middle; }
+.sa-cap2, .sa-cap2b { opacity: 0; }
+.sa-flow { font-family: var(--font-body); font-size: 25px; font-weight: 700; fill: #1F4E7A; text-anchor: middle; }
+.sa-arrow { fill: none; stroke: #1F4E7A; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.sa-sm { font-size: 22px; }
+.sa-il, .sa-e1, .sa-e2, .sa-e3 { transform-box: fill-box; }
+.sa-exon, .sa-loop, .sa-line, .sa-dot, .sa-glow, .sa-strand { transform-box: fill-box; }
+.sa-loop { transform-origin: 50% 100%; }
+.sa-dot { transform-origin: 50% 50%; }
+html.motion .hero-art.play .sa-line { animation: saLine 0.6s ease 0.6s both; }
+html.motion .hero-art.play .sa-loop { animation: saLoop 2.2s cubic-bezier(.45,0,.25,1) 0.6s both; }
+html.motion .hero-art.play .sa-dot { animation: saDot 1.8s ease 1.1s both; }
+html.motion .hero-art.play .sa-e2 { animation: saE2 1.1s cubic-bezier(.5,0,.2,1) 2.3s both; }
+html.motion .hero-art.play .sa-e3 { animation: saE3 1.1s cubic-bezier(.5,0,.2,1) 2.3s both; }
+html.motion .hero-art.play .sa-strand { animation: saCenter 0.9s cubic-bezier(.5,0,.2,1) 3.4s both; transform-box: view-box; }
+html.motion .hero-art.play .sa-glow { animation: saGlow 1.6s ease 4.2s both; transform-box: view-box; }
+html.motion .hero-art.play .sa-cap1 { animation: saOut 0.5s ease 2.2s both; }
+html.motion .hero-art.play .sa-cap2 { animation: saIn 0.6s ease 3.6s both; }
+html.motion .hero-art.play .sa-cap2b { animation: saIn 0.6s ease 4.3s both; }
+html.motion .hero-art.play .sa-cap3 { animation: saIn 0.6s ease 5.0s both; }
+html.motion .hero-art.play .sa-il { animation: saLabel 2.2s cubic-bezier(.45,0,.25,1) 0.6s both; }
+@keyframes saLabel { 0% { opacity: 0; } 30% { opacity: 1; transform: none; } 70% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-40px); } }
+@keyframes saLine { to { opacity: 0; } }
+@keyframes saLoop { 0% { opacity: 1; transform: scaleY(0.04); } 30% { opacity: 1; transform: scaleY(1); } 70% { opacity: 1; transform: translateY(0) scaleY(1); } 100% { opacity: 0; transform: translateY(-40px) scaleY(1); } }
+@keyframes saDot { 0% { opacity: 0; transform: scale(0); } 25% { opacity: 1; transform: scale(1.25); } 40% { transform: scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: scale(0.6); } }
+@keyframes saE2 { to { transform: translateX(-74px); } }
+@keyframes saE3 { to { transform: translateX(-148px); } }
+@keyframes saCenter { to { transform: translateX(74px); } }
+@keyframes saGlow { 0% { opacity: 0; transform: translateX(0); } 15% { opacity: 0.35; } 85% { opacity: 0.35; } 100% { opacity: 0; transform: translateX(296px); } }
+@keyframes saOut { to { opacity: 0; } }
+@keyframes saIn { to { opacity: 1; } }
+/* Without motion: show the edited result */
+html:not(.motion) .sa-line, html:not(.motion) .sa-cap1 { opacity: 0; }
+html:not(.motion) .sa-cap2, html:not(.motion) .sa-cap2b, html:not(.motion) .sa-cap3 { opacity: 1; }
+html:not(.motion) .sa-e2 { transform: translateX(-74px); }
+html:not(.motion) .sa-e3 { transform: translateX(-148px); }
+html:not(.motion) .sa-strand { transform: translateX(74px); }
+
+/* Content rhythm */
+section { padding-block: 3.5rem 1rem; }
+section + section { border-top: 0; }
+main section > h2::after { content: ""; display: block; width: 3rem; height: 4px; border-radius: 2px; margin-top: 0.85rem; background: var(--gold); transform-origin: left center; }
+.keypoints li { padding: 1rem 1.25rem; background: var(--panel); border-radius: 14px; border-left: 4px solid var(--gold); }
+.note { border-radius: 14px; }
+
+/* Scroll motion: each section fades up once as a whole when it comes into view (skipped when reduced motion is on) */
+html.motion main section.rv { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+html.motion main section.rv.in { opacity: 1; transform: none; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
@@ -544,7 +702,7 @@ figure.sim { max-width: none; }
 
 <div class="sitebar">
   <div class="wrap sitebar-inner">
-    <a class="site-name" href="#top">PRPF31<span>.org</span></a>
+    <a class="site-name" href="#top" aria-hidden="true" tabindex="-1"><img class="site-icon" src="assets/logo-icon.svg" width="32" height="32" alt="">PRPF31<span>.org</span></a>
     <nav class="sitenav" aria-label="Sections">
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-panel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button>
       <div class="menu-panel" id="menu-panel">
@@ -592,21 +750,46 @@ figure.sim { max-width: none; }
 </div>
 
 <header class="hero">
-  <div class="wrap">
-    <div class="topbar">
-      <div class="textsize" role="group" aria-label="Text size">
-        <span class="textsize-label" aria-hidden="true">Text size</span>
-        <button type="button" id="size-standard" data-size="standard" aria-pressed="true" aria-label="Standard text size">A</button>
-        <button type="button" id="size-large" data-size="large" aria-pressed="false" aria-label="Large text size">A</button>
-        <button type="button" id="size-larger" data-size="larger" aria-pressed="false" aria-label="Larger text size">A</button>
-      </div>
-    </div>
+  <div class="wrap hero-wrap">
+    <a class="brand" href="#top"><img class="brand-logo" src="assets/logo.svg" width="1108" height="842" alt="PRPF31.org home. The PRPF31 logo: an eye whose iris holds a DNA double helix and a golden sunburst, with PRPF31 beneath"></a>
     <div class="hero-body">
-      <img class="emblem" src="assets/logo.png" width="640" height="640" alt="PRPF31 Patient Community logo: a DNA double helix inside a green and gold ring, with a rising sun">
-      <h1>PRPF31 Patient Community</h1>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://www.facebook.com/groups/prpf31">Join our private group</a>
-        <a class="btn btn-secondary" href="#what-is-prpf31">Learn about PRPF31</a>
+      <div class="hero-text">
+        <p class="eyebrow">PRPF31 retinitis pigmentosa (RP11)</p>
+        <h1>Patient Community</h1>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://www.facebook.com/groups/prpf31">Join our private group</a>
+          <a class="btn btn-secondary" href="#what-is-prpf31">Learn about PRPF31</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg class="splice-art" viewBox="0 0 520 330" role="img" aria-label="Splicing, the job PRPF31 helps with. Cells copy DNA into RNA, then use the RNA to build proteins, which do most of the work in our bodies. Before the RNA can be used, it is spliced: pieces called introns are cut out and the pieces called exons are joined. PRPF31 is a core part of the machinery that does this." focusable="false">
+          <g class="sa-strand">
+            <path class="sa-loop sa-loop1" d="M132 150 C132 70, 206 70, 206 150"/>
+            <path class="sa-loop sa-loop2" d="M318 150 C318 70, 392 70, 392 150"/>
+            <text class="sa-il sa-il1" x="169" y="58">Intron</text>
+            <text class="sa-il sa-il2" x="355" y="58">Intron</text>
+            <path class="sa-line sa-line1" d="M132 150 H206"/>
+            <path class="sa-line sa-line2" d="M318 150 H392"/>
+            <g class="sa-e1"><rect class="sa-exon" x="20" y="128" width="112" height="44" rx="10"/><text class="sa-el" x="76" y="158">Exon 1</text></g>
+            <g class="sa-e2"><rect class="sa-exon" x="206" y="128" width="112" height="44" rx="10"/><text class="sa-el" x="262" y="158">Exon 2</text></g>
+            <g class="sa-e3"><rect class="sa-exon" x="392" y="128" width="112" height="44" rx="10"/><text class="sa-el" x="448" y="158">Exon 3</text></g>
+            <circle class="sa-dot sa-d1" cx="132" cy="150" r="13"/>
+            <circle class="sa-dot sa-d2" cx="206" cy="150" r="13"/>
+            <circle class="sa-dot sa-d3" cx="318" cy="150" r="13"/>
+            <circle class="sa-dot sa-d4" cx="392" cy="150" r="13"/>
+            <rect class="sa-glow" x="20" y="128" width="40" height="44" rx="10"/>
+          </g>
+          <text class="sa-cap sa-cap1" x="260" y="234">Exons are kept. Introns are cut out.</text>
+          <g class="sa-cap2">
+            <text class="sa-flow" x="126" y="234">DNA</text>
+            <path class="sa-arrow" d="M162 225 H206 M198 218 L207 225 L198 232"/>
+            <text class="sa-flow" x="244" y="234">RNA</text>
+            <path class="sa-arrow" d="M280 225 H324 M316 218 L325 225 L316 232"/>
+            <text class="sa-flow" x="380" y="234">Protein</text>
+          </g>
+          <text class="sa-cap sa-sm sa-cap2b" x="260" y="274">Splicing is essential to making proteins.</text>
+          <text class="sa-cap sa-sm sa-cap3" x="260" y="310">PRPF31 is a core part of the splicing machinery.</text>
+        </svg>
       </div>
     </div>
   </div>
@@ -628,12 +811,12 @@ figure.sim { max-width: none; }
     <h2 id="what-h">PRPF31 Explained</h2>
     <p><a href="https://medlineplus.gov/genetics/condition/retinitis-pigmentosa/">Retinitis pigmentosa</a> (RP) is a group of inherited conditions in which the retina's light-sensing cells lose function over time. PRPF31 is one of the genes that cause it. RP caused by PRPF31 is also called RP11, its older name. Genetic test reports usually name the gene and the specific change in it that causes the disease. That change is also called a mutation or, on the report itself, a pathogenic or likely pathogenic variant.</p>
     <figure class="dia" id="dia-eye">
-      <svg viewBox="0 0 440 500" role="img" aria-label="Diagram of the eye. Light passes through the lens and lands on the retina at the back of the eye. A close-up shows the retina's light-sensing cells, the rods and cones, standing on a support layer called the RPE."><circle class="eyeball" cx="178" cy="140" r="112"/><path class="ln" d="M80 78Q32 140 80 202"/><path class="ray" d="M2 106L106 106L282 140"/><path class="ray" d="M2 140L106 140L282 140"/><path class="ray" d="M2 174L106 174L282 140"/><ellipse class="lens" cx="106" cy="140" rx="13" ry="40"/><path class="retina" d="M223.6 46.5A104 104 0 0 1 223.6 233.5"/><text class="s" x="2" y="92" text-anchor="start">Light</text><text class="s" x="100" y="208" text-anchor="start">Lens</text><path class="ln thin" d="M263.7 67.2L330 38"/><text class="s b" x="336" y="44" text-anchor="start">Retina</text><path class="ln dash thin" d="M250.2 208.2L4 290M278.2 208.2L436 290"/><circle class="zoom" cx="264.2" cy="198.2" r="18"/><rect class="box" x="2" y="290" width="436" height="206" rx="14"/><rect class="sage" x="22" y="326" width="18" height="104" rx="9"/><path class="sage" d="M52 430V384Q65 354 78 384V430Z"/><rect class="sage" x="90" y="326" width="18" height="104" rx="9"/><rect class="sage" x="120" y="326" width="18" height="104" rx="9"/><path class="sage" d="M150 430V384Q163 354 176 384V430Z"/><rect class="sage" x="188" y="326" width="18" height="104" rx="9"/><rect class="gold" x="16" y="434" width="208" height="30" rx="6"/><text class="s b" x="240" y="342" text-anchor="start">Light-sensing</text><text class="s" x="240" y="368" text-anchor="start">cells (rods</text><text class="s" x="240" y="394" text-anchor="start">and cones)</text><text class="s b" x="240" y="456" text-anchor="start">Support layer</text><text class="s" x="240" y="482" text-anchor="start">(RPE)</text></svg>
+      <svg viewBox="0 0 440 500" role="img" aria-label="Diagram of the eye. Light passes through the lens and lands on the retina at the back of the eye. A close-up shows the retina's light-sensing cells, the rods and cones, standing on a support layer called the RPE."><circle class="eyeball" cx="178" cy="140" r="112"/><path class="ln" d="M80 78Q32 140 80 202"/><path class="ray" d="M2 106L106 106L282 140"/><path class="ray" d="M2 140L106 140L282 140"/><path class="ray" d="M2 174L106 174L282 140"/><ellipse class="lens" cx="106" cy="140" rx="13" ry="40"/><path class="retina" d="M223.6 46.5A104 104 0 0 1 223.6 233.5"/><text class="s" x="2" y="92" text-anchor="start">Light</text><text class="s" x="100" y="208" text-anchor="start">Lens</text><path class="ln thin" d="M263.7 67.2L330 38"/><text class="s b" x="336" y="44" text-anchor="start">Retina</text><path class="ln dash thin" d="M250.2 208.2L4 290M278.2 208.2L436 290"/><circle class="zoom" cx="264.2" cy="198.2" r="18"/><rect class="box" x="2" y="290" width="436" height="206" rx="14"/><rect class="blue" x="22" y="326" width="18" height="104" rx="9"/><path class="blue" d="M52 430V384Q65 354 78 384V430Z"/><rect class="blue" x="90" y="326" width="18" height="104" rx="9"/><rect class="blue" x="120" y="326" width="18" height="104" rx="9"/><path class="blue" d="M150 430V384Q163 354 176 384V430Z"/><rect class="blue" x="188" y="326" width="18" height="104" rx="9"/><rect class="gold" x="16" y="434" width="208" height="30" rx="6"/><text class="s b" x="240" y="342" text-anchor="start">Light-sensing</text><text class="s" x="240" y="368" text-anchor="start">cells (rods</text><text class="s" x="240" y="394" text-anchor="start">and cones)</text><text class="s b" x="240" y="456" text-anchor="start">Support layer</text><text class="s" x="240" y="482" text-anchor="start">(RPE)</text></svg>
       <figcaption>RP affects the retina at the back of the eye: its light-sensing cells and the support layer beneath them.</figcaption>
     </figure>
     <p>Every cell edits its genetic instructions before using them, a step called splicing. The PRPF31 protein is one of the parts that hold the cell's editing machinery together. Most of us with PRPF31 RP have one copy of the gene that doesn't work, so our cells make less of the protein than they need. The leading explanation for why the retina suffers is that it is one of the busiest tissues in the body. The rest of the body does not seem to be affected.</p>
     <figure class="dia" id="dia-splicing">
-      <svg viewBox="0 0 440 736" role="img" aria-label="How splicing works, in four steps. 1: a gene is copied. The copy has exons, which are kept, and introns, which are cut out. 2: the cell's editing machine grips both ends of an intron, which folds up into a loop. PRPF31 holds the machine together. 3: the intron loop is cut out and the exons are joined. 4: the cell reads the edited copy to make a protein."><circle class="num" cx="17" cy="17" r="17"/><text class="numt" x="17" y="24" text-anchor="middle">1</text><text class="t b" x="46" y="25" text-anchor="start">The gene is copied</text><rect class="sage" x="1" y="50" width="144" height="34" rx="6"/><text class="s b" x="73" y="74" text-anchor="middle">Exon</text><rect class="intron" x="151" y="50" width="138" height="34" rx="6"/><text class="s b" x="220" y="74" text-anchor="middle">Intron</text><rect class="sage" x="295" y="50" width="144" height="34" rx="6"/><text class="s b" x="367" y="74" text-anchor="middle">Exon</text><text class="s" x="0" y="116" text-anchor="start">Exons are kept. Introns are cut out.</text><circle class="num" cx="17" cy="162" r="17"/><text class="numt" x="17" y="169" text-anchor="middle">2</text><text class="t b" x="46" y="170" text-anchor="start">The intron loops out</text><path class="band-o" d="M186 339C116 197 324 197 254 339"/><path class="band-i" d="M186 339C116 197 324 197 254 339"/><text class="s b" x="220" y="209" text-anchor="middle">Intron</text><rect class="sage" x="1" y="311" width="158" height="34" rx="6"/><text class="s b" x="56" y="335" text-anchor="middle">Exon</text><rect class="sage" x="281" y="311" width="158" height="34" rx="6"/><text class="s b" x="384" y="335" text-anchor="middle">Exon</text><rect class="mach" x="112" y="293" width="216" height="86" rx="16"/><text class="s b" x="220" y="321" text-anchor="middle">Editing machine</text><rect class="gold" x="162" y="331" width="116" height="36" rx="9"/><text class="s b" x="220" y="356" text-anchor="middle">PRPF31</text><text class="s" x="0" y="413" text-anchor="start">The machine grips both ends of the intron.</text><text class="s" x="0" y="441" text-anchor="start">PRPF31 holds the machine together.</text><circle class="num" cx="17" cy="497" r="17"/><text class="numt" x="17" y="504" text-anchor="middle">3</text><text class="t b" x="46" y="505" text-anchor="start">The exons are joined</text><rect class="sage" x="1" y="544" width="120" height="34" rx="6"/><text class="s b" x="61" y="568" text-anchor="middle">Exon</text><rect class="sage" x="121" y="544" width="120" height="34" rx="6"/><text class="s b" x="181" y="568" text-anchor="middle">Exon</text><path class="band-o" d="M270 561a30 30 0 1 0 60 0a30 30 0 1 0 -60 0"/><path class="band-i" d="M270 561a30 30 0 1 0 60 0a30 30 0 1 0 -60 0"/><text class="s b" x="356" y="556" text-anchor="start">Intron</text><text class="s" x="356" y="582" text-anchor="start">removed</text><circle class="num" cx="17" cy="647" r="17"/><text class="numt" x="17" y="654" text-anchor="middle">4</text><text class="t b" x="46" y="655" text-anchor="start">The cell makes protein</text><path class="chain" d="M14.0 704.0 L35.0 716.5 L56.0 719.6 L77.0 710.8 L98.0 696.9 L119.0 688.4 L140.0 691.6 L161.0 704.3 L182.0 716.7 L203.0 719.5 L224.0 710.6 L245.0 696.7 L266.0 688.3"/><circle class="gold" cx="14.0" cy="704.0" r="9"/><circle class="gold" cx="35.0" cy="716.5" r="9"/><circle class="gold" cx="56.0" cy="719.6" r="9"/><circle class="gold" cx="77.0" cy="710.8" r="9"/><circle class="gold" cx="98.0" cy="696.9" r="9"/><circle class="gold" cx="119.0" cy="688.4" r="9"/><circle class="gold" cx="140.0" cy="691.6" r="9"/><circle class="gold" cx="161.0" cy="704.3" r="9"/><circle class="gold" cx="182.0" cy="716.7" r="9"/><circle class="gold" cx="203.0" cy="719.5" r="9"/><circle class="gold" cx="224.0" cy="710.6" r="9"/><circle class="gold" cx="245.0" cy="696.7" r="9"/><circle class="gold" cx="266.0" cy="688.3" r="9"/><text class="s b" x="292" y="712" text-anchor="start">Protein</text></svg>
+      <svg viewBox="0 0 440 736" role="img" aria-label="How splicing works, in four steps. 1: a gene is copied. The copy has exons, which are kept, and introns, which are cut out. 2: the cell's editing machine grips both ends of an intron, which folds up into a loop. PRPF31 holds the machine together. 3: the intron loop is cut out and the exons are joined. 4: the cell reads the edited copy to make a protein."><circle class="num" cx="17" cy="17" r="17"/><text class="numt" x="17" y="24" text-anchor="middle">1</text><text class="t b" x="46" y="25" text-anchor="start">The gene is copied</text><rect class="blue" x="1" y="50" width="144" height="34" rx="6"/><text class="s b" x="73" y="74" text-anchor="middle">Exon</text><rect class="intron" x="151" y="50" width="138" height="34" rx="6"/><text class="s b" x="220" y="74" text-anchor="middle">Intron</text><rect class="blue" x="295" y="50" width="144" height="34" rx="6"/><text class="s b" x="367" y="74" text-anchor="middle">Exon</text><text class="s" x="0" y="116" text-anchor="start">Exons are kept. Introns are cut out.</text><circle class="num" cx="17" cy="162" r="17"/><text class="numt" x="17" y="169" text-anchor="middle">2</text><text class="t b" x="46" y="170" text-anchor="start">The intron loops out</text><path class="band-o" d="M186 339C116 197 324 197 254 339"/><path class="band-i" d="M186 339C116 197 324 197 254 339"/><text class="s b" x="220" y="209" text-anchor="middle">Intron</text><rect class="blue" x="1" y="311" width="158" height="34" rx="6"/><text class="s b" x="56" y="335" text-anchor="middle">Exon</text><rect class="blue" x="281" y="311" width="158" height="34" rx="6"/><text class="s b" x="384" y="335" text-anchor="middle">Exon</text><rect class="mach" x="112" y="293" width="216" height="86" rx="16"/><text class="s b" x="220" y="321" text-anchor="middle">Editing machine</text><rect class="gold" x="162" y="331" width="116" height="36" rx="9"/><text class="s b" x="220" y="356" text-anchor="middle">PRPF31</text><text class="s" x="0" y="413" text-anchor="start">The machine grips both ends of the intron.</text><text class="s" x="0" y="441" text-anchor="start">PRPF31 holds the machine together.</text><circle class="num" cx="17" cy="497" r="17"/><text class="numt" x="17" y="504" text-anchor="middle">3</text><text class="t b" x="46" y="505" text-anchor="start">The exons are joined</text><rect class="blue" x="1" y="544" width="120" height="34" rx="6"/><text class="s b" x="61" y="568" text-anchor="middle">Exon</text><rect class="blue" x="121" y="544" width="120" height="34" rx="6"/><text class="s b" x="181" y="568" text-anchor="middle">Exon</text><path class="band-o" d="M270 561a30 30 0 1 0 60 0a30 30 0 1 0 -60 0"/><path class="band-i" d="M270 561a30 30 0 1 0 60 0a30 30 0 1 0 -60 0"/><text class="s b" x="356" y="556" text-anchor="start">Intron</text><text class="s" x="356" y="582" text-anchor="start">removed</text><circle class="num" cx="17" cy="647" r="17"/><text class="numt" x="17" y="654" text-anchor="middle">4</text><text class="t b" x="46" y="655" text-anchor="start">The cell makes protein</text><path class="chain" d="M14.0 704.0 L35.0 716.5 L56.0 719.6 L77.0 710.8 L98.0 696.9 L119.0 688.4 L140.0 691.6 L161.0 704.3 L182.0 716.7 L203.0 719.5 L224.0 710.6 L245.0 696.7 L266.0 688.3"/><circle class="gold" cx="14.0" cy="704.0" r="9"/><circle class="gold" cx="35.0" cy="716.5" r="9"/><circle class="gold" cx="56.0" cy="719.6" r="9"/><circle class="gold" cx="77.0" cy="710.8" r="9"/><circle class="gold" cx="98.0" cy="696.9" r="9"/><circle class="gold" cx="119.0" cy="688.4" r="9"/><circle class="gold" cx="140.0" cy="691.6" r="9"/><circle class="gold" cx="161.0" cy="704.3" r="9"/><circle class="gold" cx="182.0" cy="716.7" r="9"/><circle class="gold" cx="203.0" cy="719.5" r="9"/><circle class="gold" cx="224.0" cy="710.6" r="9"/><circle class="gold" cx="245.0" cy="696.7" r="9"/><circle class="gold" cx="266.0" cy="688.3" r="9"/><text class="s b" x="292" y="712" text-anchor="start">Protein</text></svg>
       <figcaption>Splicing, step by step. With too little PRPF31, the editing machine works less well, and the retina seems to be hit hardest.</figcaption>
     </figure>
     <p>PRPF31 RP is rare. Even so, PRPF31 is one of the most common genetic causes of autosomal dominant RP and is probably undercounted, because some people with a PRPF31 change never have symptoms.</p>
@@ -649,10 +832,10 @@ figure.sim { max-width: none; }
     </ul>
     <figure class="dia sim" id="dia-tunnel">
       <div class="sim-pair">
-        <div><p class="sim-label">Full Side Vision</p><svg viewBox="0 0 800 500" role="img" aria-label="Illustration of a street crossing seen from the curb with full side vision: a person crossing ahead, a red car approaching the crossing from the left and a silver car from the right."><defs><linearGradient id="st-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9dbccd"/><stop offset="0.55" stop-color="#cfdcdf"/><stop offset="1" stop-color="#e8ebe5"/></linearGradient><linearGradient id="st-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8791"/><stop offset="1" stop-color="#3f525b"/></linearGradient><linearGradient id="st-shop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c616a"/><stop offset="1" stop-color="#2c3a41"/></linearGradient><linearGradient id="st-road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#737c7f"/><stop offset="1" stop-color="#4a5256"/></linearGradient><linearGradient id="st-pave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfc8b9"/><stop offset="1" stop-color="#bfb7a7"/></linearGradient><pattern id="st-dots" width="9" height="7" patternUnits="userSpaceOnUse"><rect width="9" height="7" fill="#c7a55a"/><circle cx="4.5" cy="3.5" r="2.1" fill="#b08f45"/><circle cx="4" cy="3" r="0.9" fill="#d6b977"/></pattern><symbol id="street-scene" viewBox="0 0 800 500"><rect width="800" height="500" fill="url(#st-sky)"/><ellipse cx="150" cy="40" rx="90" ry="14" fill="#ffffff" opacity="0.35"/><ellipse cx="210" cy="52" rx="70" ry="10" fill="#ffffff" opacity="0.35"/><ellipse cx="560" cy="30" rx="110" ry="13" fill="#ffffff" opacity="0.35"/><ellipse cx="640" cy="46" rx="60" ry="9" fill="#ffffff" opacity="0.35"/><rect x="188.8" y="-31.9" width="52.8" height="249.6" fill="#b9c6c9"/><rect x="188.8" y="-31.9" width="18.5" height="249.6" fill="#bdc9cd"/><path d="M188.8 198.5H241.6" stroke="#b4bfc3" stroke-width="0.8"/><path d="M188.8 179.3H241.6" stroke="#b4bfc3" stroke-width="0.8"/><path d="M188.8 160.1H241.6" stroke="#b4bfc3" stroke-width="0.8"/><path d="M188.8 140.9H241.6" stroke="#b4bfc3" stroke-width="0.8"/><path d="M188.8 121.7H241.6" stroke="#b4bfc3" stroke-width="0.8"/><path d="M188.8 102.5H241.6" stroke="#b4bfc3" stroke-width="0.8"/><path d="M188.8 83.3H241.6" stroke="#b4bfc3" stroke-width="0.8"/><path d="M188.8 64.1H241.6" stroke="#b4bfc3" stroke-width="0.8"/><path d="M188.8 44.9H241.6" stroke="#b4bfc3" stroke-width="0.8"/><path d="M188.8 25.7H241.6" stroke="#b4bfc3" stroke-width="0.8"/><path d="M188.8 6.5H241.6" stroke="#b4bfc3" stroke-width="0.8"/><path d="M188.8 -12.7H241.6" stroke="#b4bfc3" stroke-width="0.8"/><rect x="256.0" y="25.7" width="38.4" height="192.0" fill="#bfcbce"/><rect x="256.0" y="25.7" width="13.4" height="192.0" fill="#c3ced1"/><path d="M256.0 198.5H294.4" stroke="#b9c4c7" stroke-width="0.8"/><path d="M256.0 179.3H294.4" stroke="#b9c4c7" stroke-width="0.8"/><path d="M256.0 160.1H294.4" stroke="#b9c4c7" stroke-width="0.8"/><path d="M256.0 140.9H294.4" stroke="#b9c4c7" stroke-width="0.8"/><path d="M256.0 121.7H294.4" stroke="#b9c4c7" stroke-width="0.8"/><path d="M256.0 102.5H294.4" stroke="#b9c4c7" stroke-width="0.8"/><path d="M256.0 83.3H294.4" stroke="#b9c4c7" stroke-width="0.8"/><path d="M256.0 64.1H294.4" stroke="#b9c4c7" stroke-width="0.8"/><path d="M256.0 44.9H294.4" stroke="#b9c4c7" stroke-width="0.8"/><rect x="371.2" y="-99.1" width="48.0" height="316.8" fill="#b7c4c7"/><rect x="371.2" y="-99.1" width="16.8" height="316.8" fill="#bcc7cb"/><path d="M371.2 198.5H419.2" stroke="#b2bec1" stroke-width="0.8"/><path d="M371.2 179.3H419.2" stroke="#b2bec1" stroke-width="0.8"/><path d="M371.2 160.1H419.2" stroke="#b2bec1" stroke-width="0.8"/><path d="M371.2 140.9H419.2" stroke="#b2bec1" stroke-width="0.8"/><path d="M371.2 121.7H419.2" stroke="#b2bec1" stroke-width="0.8"/><path d="M371.2 102.5H419.2" stroke="#b2bec1" stroke-width="0.8"/><path d="M371.2 83.3H419.2" stroke="#b2bec1" stroke-width="0.8"/><path d="M371.2 64.1H419.2" stroke="#b2bec1" stroke-width="0.8"/><path d="M371.2 44.9H419.2" stroke="#b2bec1" stroke-width="0.8"/><path d="M371.2 25.7H419.2" stroke="#b2bec1" stroke-width="0.8"/><path d="M371.2 6.5H419.2" stroke="#b2bec1" stroke-width="0.8"/><path d="M371.2 -12.7H419.2" stroke="#b2bec1" stroke-width="0.8"/><path d="M371.2 -31.9H419.2" stroke="#b2bec1" stroke-width="0.8"/><path d="M371.2 -51.1H419.2" stroke="#b2bec1" stroke-width="0.8"/><path d="M371.2 -70.3H419.2" stroke="#b2bec1" stroke-width="0.8"/><rect x="438.4" y="-3.1" width="43.2" height="220.8" fill="#bfcbce"/><rect x="438.4" y="-3.1" width="15.1" height="220.8" fill="#c3ced1"/><path d="M438.4 198.5H481.6" stroke="#b9c4c7" stroke-width="0.8"/><path d="M438.4 179.3H481.6" stroke="#b9c4c7" stroke-width="0.8"/><path d="M438.4 160.1H481.6" stroke="#b9c4c7" stroke-width="0.8"/><path d="M438.4 140.9H481.6" stroke="#b9c4c7" stroke-width="0.8"/><path d="M438.4 121.7H481.6" stroke="#b9c4c7" stroke-width="0.8"/><path d="M438.4 102.5H481.6" stroke="#b9c4c7" stroke-width="0.8"/><path d="M438.4 83.3H481.6" stroke="#b9c4c7" stroke-width="0.8"/><path d="M438.4 64.1H481.6" stroke="#b9c4c7" stroke-width="0.8"/><path d="M438.4 44.9H481.6" stroke="#b9c4c7" stroke-width="0.8"/><path d="M438.4 25.7H481.6" stroke="#b9c4c7" stroke-width="0.8"/><rect x="515.2" y="-60.7" width="52.8" height="278.4" fill="#b9c6c9"/><rect x="515.2" y="-60.7" width="18.5" height="278.4" fill="#bdc9cd"/><path d="M515.2 198.5H568.0" stroke="#b4bfc3" stroke-width="0.8"/><path d="M515.2 179.3H568.0" stroke="#b4bfc3" stroke-width="0.8"/><path d="M515.2 160.1H568.0" stroke="#b4bfc3" stroke-width="0.8"/><path d="M515.2 140.9H568.0" stroke="#b4bfc3" stroke-width="0.8"/><path d="M515.2 121.7H568.0" stroke="#b4bfc3" stroke-width="0.8"/><path d="M515.2 102.5H568.0" stroke="#b4bfc3" stroke-width="0.8"/><path d="M515.2 83.3H568.0" stroke="#b4bfc3" stroke-width="0.8"/><path d="M515.2 64.1H568.0" stroke="#b4bfc3" stroke-width="0.8"/><path d="M515.2 44.9H568.0" stroke="#b4bfc3" stroke-width="0.8"/><path d="M515.2 25.7H568.0" stroke="#b4bfc3" stroke-width="0.8"/><path d="M515.2 6.5H568.0" stroke="#b4bfc3" stroke-width="0.8"/><path d="M515.2 -12.7H568.0" stroke="#b4bfc3" stroke-width="0.8"/><path d="M515.2 -31.9H568.0" stroke="#b4bfc3" stroke-width="0.8"/><rect x="582.4" y="44.9" width="48.0" height="172.8" fill="#bfcbce"/><rect x="582.4" y="44.9" width="16.8" height="172.8" fill="#c3ced1"/><path d="M582.4 198.5H630.4" stroke="#b9c4c7" stroke-width="0.8"/><path d="M582.4 179.3H630.4" stroke="#b9c4c7" stroke-width="0.8"/><path d="M582.4 160.1H630.4" stroke="#b9c4c7" stroke-width="0.8"/><path d="M582.4 140.9H630.4" stroke="#b9c4c7" stroke-width="0.8"/><path d="M582.4 121.7H630.4" stroke="#b9c4c7" stroke-width="0.8"/><path d="M582.4 102.5H630.4" stroke="#b9c4c7" stroke-width="0.8"/><path d="M582.4 83.3H630.4" stroke="#b9c4c7" stroke-width="0.8"/><path d="M582.4 64.1H630.4" stroke="#b9c4c7" stroke-width="0.8"/><rect x="-50.0" y="49.8" width="207.0" height="189.0" fill="#ca9b84"/><rect x="-50.0" y="172.7" width="207.0" height="66.1" fill="#000000" opacity="0.06"/><rect x="-52.7" y="49.8" width="212.4" height="9.9" fill="#b38571"/><rect x="-50.0" y="59.7" width="207.0" height="3.6" fill="#af8875"/><rect x="-40.6" y="127.6" width="22.7" height="34.2" fill="#c5a293"/><rect x="-39.2" y="129.7" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="-29.7" y="129.7" width="0.7" height="29.9" fill="#c5a293"/><rect x="-38.1" y="130.8" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="-41.4" y="161.0" width="24.1" height="2.2" fill="#ccaea1"/><rect x="0.8" y="127.6" width="22.7" height="34.2" fill="#c5a293"/><rect x="2.2" y="129.7" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="11.7" y="129.7" width="0.7" height="29.9" fill="#c5a293"/><rect x="3.3" y="130.8" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="0.0" y="161.0" width="24.1" height="2.2" fill="#ccaea1"/><rect x="42.2" y="127.6" width="22.7" height="34.2" fill="#c5a293"/><rect x="43.6" y="129.7" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="53.1" y="129.7" width="0.7" height="29.9" fill="#c5a293"/><rect x="44.7" y="130.8" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="41.4" y="161.0" width="24.1" height="2.2" fill="#ccaea1"/><rect x="83.6" y="127.6" width="22.7" height="34.2" fill="#c5a293"/><rect x="85.0" y="129.7" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="94.5" y="129.7" width="0.7" height="29.9" fill="#c5a293"/><rect x="86.1" y="130.8" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="82.8" y="161.0" width="24.1" height="2.2" fill="#ccaea1"/><rect x="125.0" y="127.6" width="22.7" height="34.2" fill="#c5a293"/><rect x="126.4" y="129.7" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="135.9" y="129.7" width="0.7" height="29.9" fill="#c5a293"/><rect x="127.5" y="130.8" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="124.2" y="161.0" width="24.1" height="2.2" fill="#ccaea1"/><rect x="-40.6" y="71.8" width="22.7" height="34.2" fill="#c5a293"/><rect x="-39.2" y="73.9" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="-29.7" y="73.9" width="0.7" height="29.9" fill="#c5a293"/><rect x="-38.1" y="75.0" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="-41.4" y="105.2" width="24.1" height="2.2" fill="#ccaea1"/><rect x="0.8" y="71.8" width="22.7" height="34.2" fill="#c5a293"/><rect x="2.2" y="73.9" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="11.7" y="73.9" width="0.7" height="29.9" fill="#c5a293"/><rect x="3.3" y="75.0" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="0.0" y="105.2" width="24.1" height="2.2" fill="#ccaea1"/><rect x="42.2" y="71.8" width="22.7" height="34.2" fill="#c5a293"/><rect x="43.6" y="73.9" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="53.1" y="73.9" width="0.7" height="29.9" fill="#c5a293"/><rect x="44.7" y="75.0" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="41.4" y="105.2" width="24.1" height="2.2" fill="#ccaea1"/><rect x="83.6" y="71.8" width="22.7" height="34.2" fill="#c5a293"/><rect x="85.0" y="73.9" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="94.5" y="73.9" width="0.7" height="29.9" fill="#c5a293"/><rect x="86.1" y="75.0" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="82.8" y="105.2" width="24.1" height="2.2" fill="#ccaea1"/><rect x="125.0" y="71.8" width="22.7" height="34.2" fill="#c5a293"/><rect x="126.4" y="73.9" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="135.9" y="73.9" width="0.7" height="29.9" fill="#c5a293"/><rect x="127.5" y="75.0" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="124.2" y="105.2" width="24.1" height="2.2" fill="#ccaea1"/><rect x="-42.8" y="167.7" width="192.6" height="10.8" fill="#927061"/><rect x="-41.0" y="190.2" width="189.0" height="42.3" fill="url(#st-shop)"/><rect x="-10.2" y="190.2" width="1.4" height="42.3" fill="#ba917e"/><rect x="21.3" y="190.2" width="1.4" height="42.3" fill="#ba917e"/><rect x="52.8" y="190.2" width="1.4" height="42.3" fill="#ba917e"/><rect x="84.3" y="190.2" width="1.4" height="42.3" fill="#ba917e"/><rect x="115.8" y="190.2" width="1.4" height="42.3" fill="#ba917e"/><rect x="78.3" y="195.6" width="18.0" height="43.2" fill="#4d585e"/><path d="M-44.6 180.3L151.6 180.3L137.1 188.1L-70.5 188.1Z" fill="#556f7b"/><rect x="-70.5" y="188.1" width="207.6" height="3.8" fill="#68808a"/><rect x="-50.0" y="232.5" width="207.0" height="6.3" fill="#a4806f"/><rect x="157.0" y="4.8" width="167.4" height="234.0" fill="#ddd3bb"/><rect x="157.0" y="156.9" width="167.4" height="81.9" fill="#000000" opacity="0.06"/><rect x="154.3" y="4.8" width="172.8" height="9.9" fill="#c2b497"/><rect x="157.0" y="14.7" width="167.4" height="3.6" fill="#beb5a2"/><rect x="166.6" y="127.6" width="22.7" height="34.2" fill="#cfc5af"/><rect x="168.0" y="129.7" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="177.6" y="129.7" width="0.7" height="29.9" fill="#cfc5af"/><rect x="169.1" y="130.8" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="165.9" y="161.0" width="24.1" height="2.2" fill="#d5ccba"/><rect x="208.4" y="127.6" width="22.7" height="34.2" fill="#cfc5af"/><rect x="209.9" y="129.7" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="219.4" y="129.7" width="0.7" height="29.9" fill="#cfc5af"/><rect x="211.0" y="130.8" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="207.7" y="161.0" width="24.1" height="2.2" fill="#d5ccba"/><rect x="250.3" y="127.6" width="22.7" height="34.2" fill="#cfc5af"/><rect x="251.7" y="129.7" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="261.3" y="129.7" width="0.7" height="29.9" fill="#cfc5af"/><rect x="252.8" y="130.8" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="249.6" y="161.0" width="24.1" height="2.2" fill="#d5ccba"/><rect x="292.1" y="127.6" width="22.7" height="34.2" fill="#cfc5af"/><rect x="293.6" y="129.7" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="303.1" y="129.7" width="0.7" height="29.9" fill="#cfc5af"/><rect x="294.7" y="130.8" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="291.4" y="161.0" width="24.1" height="2.2" fill="#d5ccba"/><rect x="166.6" y="71.8" width="22.7" height="34.2" fill="#cfc5af"/><rect x="168.0" y="73.9" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="177.6" y="73.9" width="0.7" height="29.9" fill="#cfc5af"/><rect x="169.1" y="75.0" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="165.9" y="105.2" width="24.1" height="2.2" fill="#d5ccba"/><rect x="208.4" y="71.8" width="22.7" height="34.2" fill="#cfc5af"/><rect x="209.9" y="73.9" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="219.4" y="73.9" width="0.7" height="29.9" fill="#cfc5af"/><rect x="211.0" y="75.0" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="207.7" y="105.2" width="24.1" height="2.2" fill="#d5ccba"/><rect x="250.3" y="71.8" width="22.7" height="34.2" fill="#cfc5af"/><rect x="251.7" y="73.9" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="261.3" y="73.9" width="0.7" height="29.9" fill="#cfc5af"/><rect x="252.8" y="75.0" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="249.6" y="105.2" width="24.1" height="2.2" fill="#d5ccba"/><rect x="292.1" y="71.8" width="22.7" height="34.2" fill="#cfc5af"/><rect x="293.6" y="73.9" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="303.1" y="73.9" width="0.7" height="29.9" fill="#cfc5af"/><rect x="294.7" y="75.0" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="291.4" y="105.2" width="24.1" height="2.2" fill="#d5ccba"/><rect x="164.2" y="167.7" width="153.0" height="10.8" fill="#9d937e"/><rect x="166.0" y="190.2" width="149.4" height="42.3" fill="url(#st-shop)"/><rect x="195.2" y="190.2" width="1.4" height="42.3" fill="#c7bba0"/><rect x="225.0" y="190.2" width="1.4" height="42.3" fill="#c7bba0"/><rect x="254.9" y="190.2" width="1.4" height="42.3" fill="#c7bba0"/><rect x="284.8" y="190.2" width="1.4" height="42.3" fill="#c7bba0"/><rect x="260.8" y="195.6" width="18.0" height="43.2" fill="#4d585e"/><path d="M162.4 180.3L319.0 180.3L314.3 188.1L148.6 188.1Z" fill="#7aa495"/><rect x="148.6" y="188.1" width="165.7" height="3.8" fill="#89aea0"/><rect x="157.0" y="232.5" width="167.4" height="6.3" fill="#b2aa99"/><rect x="324.4" y="76.8" width="169.2" height="162.0" fill="#e5e2d9"/><rect x="324.4" y="182.1" width="169.2" height="56.7" fill="#000000" opacity="0.06"/><rect x="321.7" y="76.8" width="174.6" height="9.9" fill="#cec9bb"/><rect x="324.4" y="86.7" width="169.2" height="3.6" fill="#c5c2bb"/><rect x="334.2" y="127.6" width="22.7" height="34.2" fill="#d9d5cb"/><rect x="335.6" y="129.7" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="345.2" y="129.7" width="0.7" height="29.9" fill="#d9d5cb"/><rect x="336.7" y="130.8" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="333.5" y="161.0" width="24.1" height="2.2" fill="#dddbd1"/><rect x="376.5" y="127.6" width="22.7" height="34.2" fill="#d9d5cb"/><rect x="377.9" y="129.7" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="387.5" y="129.7" width="0.7" height="29.9" fill="#d9d5cb"/><rect x="379.0" y="130.8" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="375.8" y="161.0" width="24.1" height="2.2" fill="#dddbd1"/><rect x="418.8" y="127.6" width="22.7" height="34.2" fill="#d9d5cb"/><rect x="420.2" y="129.7" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="429.8" y="129.7" width="0.7" height="29.9" fill="#d9d5cb"/><rect x="421.3" y="130.8" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="418.1" y="161.0" width="24.1" height="2.2" fill="#dddbd1"/><rect x="461.1" y="127.6" width="22.7" height="34.2" fill="#d9d5cb"/><rect x="462.6" y="129.7" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="472.1" y="129.7" width="0.7" height="29.9" fill="#d9d5cb"/><rect x="463.6" y="130.8" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="460.4" y="161.0" width="24.1" height="2.2" fill="#dddbd1"/><rect x="331.6" y="167.7" width="154.8" height="10.8" fill="#a7a399"/><rect x="333.4" y="190.2" width="151.2" height="42.3" fill="url(#st-shop)"/><rect x="362.9" y="190.2" width="1.4" height="42.3" fill="#d2cec2"/><rect x="393.2" y="190.2" width="1.4" height="42.3" fill="#d2cec2"/><rect x="423.4" y="190.2" width="1.4" height="42.3" fill="#d2cec2"/><rect x="453.6" y="190.2" width="1.4" height="42.3" fill="#d2cec2"/><rect x="429.3" y="195.6" width="18.0" height="43.2" fill="#4d585e"/><path d="M329.8 180.3L488.2 180.3L493.3 188.1L325.7 188.1Z" fill="#ceaa67"/><rect x="325.7" y="188.1" width="167.6" height="3.8" fill="#d3b478"/><rect x="324.4" y="232.5" width="169.2" height="6.3" fill="#b7b6af"/><rect x="493.6" y="22.8" width="151.2" height="216.0" fill="#94a4ad"/><rect x="493.6" y="163.2" width="151.2" height="75.6" fill="#000000" opacity="0.06"/><rect x="490.9" y="22.8" width="156.6" height="9.9" fill="#7e8e95"/><rect x="493.6" y="32.7" width="151.2" height="3.6" fill="#828f97"/><rect x="507.5" y="127.6" width="22.7" height="34.2" fill="#9da9ae"/><rect x="508.9" y="129.7" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="518.4" y="129.7" width="0.7" height="29.9" fill="#9da9ae"/><rect x="510.0" y="130.8" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="506.7" y="161.0" width="24.1" height="2.2" fill="#a9b4b8"/><rect x="557.9" y="127.6" width="22.7" height="34.2" fill="#9da9ae"/><rect x="559.3" y="129.7" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="568.8" y="129.7" width="0.7" height="29.9" fill="#9da9ae"/><rect x="560.4" y="130.8" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="557.1" y="161.0" width="24.1" height="2.2" fill="#a9b4b8"/><rect x="608.3" y="127.6" width="22.7" height="34.2" fill="#9da9ae"/><rect x="609.7" y="129.7" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="619.2" y="129.7" width="0.7" height="29.9" fill="#9da9ae"/><rect x="610.8" y="130.8" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="607.5" y="161.0" width="24.1" height="2.2" fill="#a9b4b8"/><rect x="507.5" y="71.8" width="22.7" height="34.2" fill="#9da9ae"/><rect x="508.9" y="73.9" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="518.4" y="73.9" width="0.7" height="29.9" fill="#9da9ae"/><rect x="510.0" y="75.0" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="506.7" y="105.2" width="24.1" height="2.2" fill="#a9b4b8"/><rect x="557.9" y="71.8" width="22.7" height="34.2" fill="#9da9ae"/><rect x="559.3" y="73.9" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="568.8" y="73.9" width="0.7" height="29.9" fill="#9da9ae"/><rect x="560.4" y="75.0" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="557.1" y="105.2" width="24.1" height="2.2" fill="#a9b4b8"/><rect x="608.3" y="71.8" width="22.7" height="34.2" fill="#9da9ae"/><rect x="609.7" y="73.9" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="619.2" y="73.9" width="0.7" height="29.9" fill="#9da9ae"/><rect x="610.8" y="75.0" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="607.5" y="105.2" width="24.1" height="2.2" fill="#a9b4b8"/><rect x="500.8" y="167.7" width="136.8" height="10.8" fill="#6b767b"/><rect x="502.6" y="190.2" width="133.2" height="42.3" fill="url(#st-shop)"/><rect x="535.2" y="190.2" width="1.4" height="42.3" fill="#8b999f"/><rect x="568.5" y="190.2" width="1.4" height="42.3" fill="#8b999f"/><rect x="601.8" y="190.2" width="1.4" height="42.3" fill="#8b999f"/><rect x="587.3" y="195.6" width="18.0" height="43.2" fill="#4d585e"/><path d="M499.0 180.3L639.4 180.3L653.3 188.1L504.8 188.1Z" fill="#a97865"/><rect x="504.8" y="188.1" width="148.6" height="3.8" fill="#b38877"/><rect x="493.6" y="232.5" width="151.2" height="6.3" fill="#7a888d"/><rect x="644.8" y="58.8" width="205.2" height="180.0" fill="#bbc8ba"/><rect x="644.8" y="175.8" width="205.2" height="63.0" fill="#000000" opacity="0.06"/><rect x="642.1" y="58.8" width="210.6" height="9.9" fill="#a0ae9f"/><rect x="644.8" y="68.7" width="205.2" height="3.6" fill="#a2ada1"/><rect x="654.0" y="127.6" width="22.7" height="34.2" fill="#b7c1b6"/><rect x="655.4" y="129.7" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="665.0" y="129.7" width="0.7" height="29.9" fill="#b7c1b6"/><rect x="656.5" y="130.8" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="653.3" y="161.0" width="24.1" height="2.2" fill="#bfc9be"/><rect x="695.0" y="127.6" width="22.7" height="34.2" fill="#b7c1b6"/><rect x="696.5" y="129.7" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="706.0" y="129.7" width="0.7" height="29.9" fill="#b7c1b6"/><rect x="697.5" y="130.8" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="694.3" y="161.0" width="24.1" height="2.2" fill="#bfc9be"/><rect x="736.1" y="127.6" width="22.7" height="34.2" fill="#b7c1b6"/><rect x="737.5" y="129.7" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="747.0" y="129.7" width="0.7" height="29.9" fill="#b7c1b6"/><rect x="738.6" y="130.8" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="735.3" y="161.0" width="24.1" height="2.2" fill="#bfc9be"/><rect x="777.1" y="127.6" width="22.7" height="34.2" fill="#b7c1b6"/><rect x="778.5" y="129.7" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="788.1" y="129.7" width="0.7" height="29.9" fill="#b7c1b6"/><rect x="779.6" y="130.8" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="776.4" y="161.0" width="24.1" height="2.2" fill="#bfc9be"/><rect x="818.1" y="127.6" width="22.7" height="34.2" fill="#b7c1b6"/><rect x="819.6" y="129.7" width="19.8" height="29.9" fill="url(#st-glass)"/><rect x="829.1" y="129.7" width="0.7" height="29.9" fill="#b7c1b6"/><rect x="820.7" y="130.8" width="7.9" height="11.7" fill="#c9d8de" opacity="0.35"/><rect x="817.4" y="161.0" width="24.1" height="2.2" fill="#bfc9be"/><rect x="652.0" y="167.7" width="190.8" height="10.8" fill="#848f83"/><rect x="653.8" y="190.2" width="187.2" height="42.3" fill="url(#st-shop)"/><rect x="684.3" y="190.2" width="1.4" height="42.3" fill="#a9b6a8"/><rect x="715.5" y="190.2" width="1.4" height="42.3" fill="#a9b6a8"/><rect x="746.7" y="190.2" width="1.4" height="42.3" fill="#a9b6a8"/><rect x="777.9" y="190.2" width="1.4" height="42.3" fill="#a9b6a8"/><rect x="809.1" y="190.2" width="1.4" height="42.3" fill="#a9b6a8"/><rect x="772.0" y="195.6" width="18.0" height="43.2" fill="#4d585e"/><path d="M650.2 180.3L844.6 180.3L870.5 188.1L664.8 188.1Z" fill="#556f7b"/><rect x="664.8" y="188.1" width="205.7" height="3.8" fill="#68808a"/><rect x="644.8" y="232.5" width="205.2" height="6.3" fill="#98a297"/><path d="M-529.0 243.7L1329.0 243.7L1120.0 236.1L-320.0 236.1Z" fill="#d1ccc0"/><path d="M-157.4 243.7L-32.0 236.1" stroke="#bdb8ab" stroke-width="0.8"/><path d="M-87.7 243.7L22.0 236.1" stroke="#bdb8ab" stroke-width="0.8"/><path d="M-18.1 243.7L76.0 236.1" stroke="#bdb8ab" stroke-width="0.8"/><path d="M51.6 243.7L130.0 236.1" stroke="#bdb8ab" stroke-width="0.8"/><path d="M121.3 243.7L184.0 236.1" stroke="#bdb8ab" stroke-width="0.8"/><path d="M191.0 243.7L238.0 236.1" stroke="#bdb8ab" stroke-width="0.8"/><path d="M260.6 243.7L292.0 236.1" stroke="#bdb8ab" stroke-width="0.8"/><path d="M330.3 243.7L346.0 236.1" stroke="#bdb8ab" stroke-width="0.8"/><path d="M400.0 243.7L400.0 236.1" stroke="#bdb8ab" stroke-width="0.8"/><path d="M469.7 243.7L454.0 236.1" stroke="#bdb8ab" stroke-width="0.8"/><path d="M539.4 243.7L508.0 236.1" stroke="#bdb8ab" stroke-width="0.8"/><path d="M609.0 243.7L562.0 236.1" stroke="#bdb8ab" stroke-width="0.8"/><path d="M678.7 243.7L616.0 236.1" stroke="#bdb8ab" stroke-width="0.8"/><path d="M748.4 243.7L670.0 236.1" stroke="#bdb8ab" stroke-width="0.8"/><path d="M818.1 243.7L724.0 236.1" stroke="#bdb8ab" stroke-width="0.8"/><path d="M887.7 243.7L778.0 236.1" stroke="#bdb8ab" stroke-width="0.8"/><path d="M957.4 243.7L832.0 236.1" stroke="#bdb8ab" stroke-width="0.8"/><rect x="-529.0" y="243.7" width="1858.1" height="3.5" fill="#b2afa3"/><path d="M-7907.7 431.5L8707.7 431.5L1793.5 247.2L-993.5 247.2Z" fill="url(#st-road)"/><path d="M0 273.0H309.5M490.5 273.0H800" stroke="#d9b955" stroke-width="1.6"/><path d="M0 271.6H311.4M488.6 271.6H800" stroke="#d9b956" stroke-width="1.6"/><path d="M0 354.0H193.0M607.0 354.0H800" stroke="#e6e4dc" stroke-width="2.4" opacity="0.8"/><path d="M0 249.2H343.7M456.3 249.2H800" stroke="#e5e5de" stroke-width="1.1" opacity="0.8"/><path d="M-8.0 402.0L264.0 274.0L278.0 274.0L34.0 402.0Z" fill="#e6e4dd" opacity="0.85"/><path d="M528.8 270.6L480.0 247.6L471.8 247.6L515.6 270.6Z" fill="#e5e5dd" opacity="0.85"/><path d="M172.0 402.0L628.0 402.0L592.7 372.3L207.3 372.3Z" fill="#eceae2" opacity="0.93"/><path d="M233.2 350.5L566.8 350.5L547.1 333.9L252.9 333.9Z" fill="#eceae2" opacity="0.93"/><path d="M268.5 320.8L531.5 320.8L519.0 310.2L281.0 310.2Z" fill="#ebeae2" opacity="0.93"/><path d="M291.4 301.4L508.6 301.4L499.9 294.1L300.1 294.1Z" fill="#ebeae2" opacity="0.93"/><path d="M307.6 287.8L492.4 287.8L486.0 282.5L314.0 282.5Z" fill="#ebeae2" opacity="0.93"/><path d="M319.5 277.8L480.5 277.8L475.6 273.6L324.4 273.6Z" fill="#ebeae2" opacity="0.93"/><path d="M328.8 270.0L471.2 270.0L467.4 266.7L332.6 266.7Z" fill="#ebeae2" opacity="0.93"/><path d="M336.1 263.8L463.9 263.8L460.8 261.2L339.2 261.2Z" fill="#ebeae2" opacity="0.93"/><path d="M342.0 258.8L458.0 258.8L455.4 256.6L344.6 256.6Z" fill="#ebeae3" opacity="0.93"/><path d="M347.0 254.7L453.0 254.7L450.9 252.8L349.1 252.8Z" fill="#ebeae3" opacity="0.93"/><path d="M351.1 251.1L448.9 251.1L447.0 249.6L353.0 249.6Z" fill="#eaeae3" opacity="0.93"/><path d="M354.7 248.1L445.3 248.1L444.7 247.6L355.3 247.6Z" fill="#eaeae3" opacity="0.93"/><ellipse cx="40.0" cy="241.4" rx="39.0" ry="4.8" fill="#000" opacity="0.12"/><rect x="17.7" y="185.1" width="5.6" height="56.4" fill="#73665a"/><path d="M0.2 241.8L26.7 241.8L40.0 240.7L14.4 240.7Z" fill="#827a6c"/><circle cx="1.0" cy="152.5" r="32.5" fill="#759071"/><circle cx="40.0" cy="150.4" r="34.7" fill="#728c6e"/><circle cx="20.5" cy="133.0" r="41.2" fill="#7f9b77"/><circle cx="9.6" cy="122.2" r="26.0" fill="#8faa82"/><circle cx="35.7" cy="126.5" r="23.9" fill="#96b187"/><circle cx="16.1" cy="161.2" r="28.2" fill="#6f876a"/><ellipse cx="788.2" cy="241.4" rx="39.0" ry="4.8" fill="#000" opacity="0.12"/><rect x="765.9" y="185.1" width="5.6" height="56.4" fill="#73665a"/><path d="M762.2 241.8L788.7 241.8L774.9 240.7L749.3 240.7Z" fill="#827a6c"/><circle cx="749.2" cy="152.5" r="32.5" fill="#759071"/><circle cx="788.2" cy="150.4" r="34.7" fill="#728c6e"/><circle cx="768.7" cy="133.0" r="41.2" fill="#7f9b77"/><circle cx="757.8" cy="122.2" r="26.0" fill="#8faa82"/><circle cx="783.9" cy="126.5" r="23.9" fill="#96b187"/><circle cx="764.3" cy="161.2" r="28.2" fill="#6f876a"/><rect x="281.4" y="107.6" width="3.1" height="135.0" fill="#576267"/><path d="M283.0 112.1Q296.5 102.0 310.0 108.8" stroke="#576267" stroke-width="2.2" fill="none"/><path d="M302.1 108.8h15.7l-2.7 5.0h-10.3z" fill="#576267"/><rect x="546.9" y="107.6" width="3.2" height="135.0" fill="#576267"/><path d="M548.5 112.1Q535.0 102.0 521.5 108.8" stroke="#576267" stroke-width="2.2" fill="none"/><path d="M513.6 108.8h15.7l-2.7 5.0h-10.3z" fill="#576267"/><ellipse cx="213.5" cy="241.4" rx="39.0" ry="4.8" fill="#000" opacity="0.12"/><rect x="191.2" y="185.1" width="5.6" height="56.4" fill="#73665a"/><path d="M176.9 241.8L203.4 241.8L210.4 240.7L184.9 240.7Z" fill="#827a6c"/><circle cx="174.5" cy="152.5" r="32.5" fill="#759071"/><circle cx="213.5" cy="150.4" r="34.7" fill="#728c6e"/><circle cx="194.0" cy="133.0" r="41.2" fill="#7f9b77"/><circle cx="183.1" cy="122.2" r="26.0" fill="#8faa82"/><circle cx="209.2" cy="126.5" r="23.9" fill="#96b187"/><circle cx="189.6" cy="161.2" r="28.2" fill="#6f876a"/><ellipse cx="647.2" cy="241.4" rx="39.0" ry="4.8" fill="#000" opacity="0.12"/><rect x="624.9" y="185.1" width="5.6" height="56.4" fill="#73665a"/><path d="M618.7 241.8L645.2 241.8L636.4 240.7L610.9 240.7Z" fill="#827a6c"/><circle cx="608.2" cy="152.5" r="32.5" fill="#759071"/><circle cx="647.2" cy="150.4" r="34.7" fill="#728c6e"/><circle cx="627.7" cy="133.0" r="41.2" fill="#7f9b77"/><circle cx="616.9" cy="122.2" r="26.0" fill="#8faa82"/><circle cx="642.9" cy="126.5" r="23.9" fill="#96b187"/><circle cx="623.4" cy="161.2" r="28.2" fill="#6f876a"/><ellipse cx="132.1" cy="240.0" rx="9.3" ry="1.2" fill="#000" opacity="0.18"/><path d="M126.5 221.4L124.8 229.7L122.8 237.9" fill="none" stroke="#3b4447" stroke-width="2.69" stroke-linecap="round" stroke-linejoin="round"/><path d="M121.3 237.5L124.2 237.5L124.6 239.4L120.9 239.4Z" fill="#20262a"/><path d="M126.5 211.9L124.8 216.8L123.8 221.0" fill="none" stroke="#5d726a" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/><path d="M127.5 221.4L129.4 229.7L130.4 238.1" fill="none" stroke="#4f5a5f" stroke-width="2.69" stroke-linecap="round" stroke-linejoin="round"/><path d="M129.0 237.5L132.5 237.7L132.9 239.4L129.0 239.4Z" fill="#20262a"/><path d="M124.8 210.6L128.6 210.4L129.6 215.2L129.4 219.7L130.2 224.7L123.8 224.3L124.4 219.3L124.2 214.8Z" fill="#779288"/><path d="M127.3 211.9L128.8 216.8L130.2 220.3" fill="none" stroke="#779288" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/><path d="M126.9 210.4L127.1 209.0" fill="none" stroke="#c99a7a" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="127.1" cy="207.2" rx="2.0" ry="2.4" fill="#c99a7a"/><ellipse cx="126.3" cy="206.5" rx="2.1" ry="2.1" fill="#4d4742"/><ellipse cx="265.8" cy="239.7" rx="8.9" ry="1.2" fill="#000" opacity="0.18"/><path d="M261.3 221.9L262.9 229.8L264.9 237.7" fill="none" stroke="#44474a" stroke-width="2.57" stroke-linecap="round" stroke-linejoin="round"/><path d="M266.2 237.3L263.5 237.3L263.1 239.1L266.6 239.1Z" fill="#20262a"/><path d="M261.3 212.8L262.9 217.5L263.9 221.5" fill="none" stroke="#885d4f" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"/><path d="M260.3 221.9L258.5 229.8L257.6 237.9" fill="none" stroke="#5a5f63" stroke-width="2.57" stroke-linecap="round" stroke-linejoin="round"/><path d="M258.9 237.3L255.6 237.5L255.2 239.1L258.9 239.1Z" fill="#20262a"/><path d="M262.9 211.6L259.3 211.4L258.3 216.0L258.5 220.3L257.8 225.1L263.9 224.7L263.3 219.9L263.5 215.6Z" fill="#af7765"/><path d="M260.5 212.8L259.1 217.5L257.8 220.9" fill="none" stroke="#af7765" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"/><rect x="264.9" y="219.9" width="2.8" height="4.3" rx="0.6" fill="#505b5f"/><path d="M260.9 211.4L260.7 210.0" fill="none" stroke="#c99a7a" stroke-width="1.38" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="260.7" cy="208.4" rx="1.9" ry="2.3" fill="#c99a7a"/><ellipse cx="261.5" cy="207.7" rx="2.0" ry="2.0" fill="#594e45"/><ellipse cx="666.9" cy="259.0" rx="71.4" ry="4.3" fill="#000" opacity="0.3"/><path d="M735.8 248.5L736.4 236.1Q736.1 230.2 725.9 229.2L704.8 228.0Q693.3 217.4 679.3 215.6L652.9 214.7Q643.6 215.0 629.7 226.8L607.3 230.5Q599.6 231.7 598.6 237.9L598.6 246.6Q599.2 249.4 603.0 249.4L732.7 249.4Q735.8 249.4 735.8 248.5Z" fill="#9aa8b0"/><path d="M735.2 249.4L600.2 249.4L599.2 242.6L736.1 242.6Z" fill="#000" opacity="0.16"/><path d="M724.3 230.8L609.5 231.7L609.5 233.0L724.3 232.0Z" fill="#fff" opacity="0.22"/><path d="M700.4 227.7Q691.1 219.0 678.7 217.4L653.9 216.8Q645.8 217.1 634.6 227.1Z" fill="#33444c"/><path d="M691.7 226.1L676.2 218.4L666.9 218.4L682.4 226.1Z" fill="#fff" opacity="0.18"/><path d="M667.5 227.7L665.0 216.8L662.6 216.8L664.7 227.7Z" fill="#9aa8b0"/><path d="M666.0 246.6L666.6 228.6" stroke="#000" stroke-opacity="0.25" stroke-width="0.62"/><path d="M633.4 246.6L634.0 228.6" stroke="#000" stroke-opacity="0.25" stroke-width="0.62"/><rect x="646.7" y="235.4" width="5.6" height="1.1" rx="0.5" fill="#000" opacity="0.35"/><rect x="680.9" y="235.4" width="5.6" height="1.1" rx="0.5" fill="#000" opacity="0.35"/><path d="M604.2 233.6L598.9 234.8L598.6 237.3L604.8 236.7Z" fill="#f6efd6"/><path d="M736.4 232.3L731.4 231.7L731.4 235.4L736.4 235.8Z" fill="#9e2b22"/><path d="M635.9 228.0L631.2 226.1L629.7 229.2L635.2 229.9Z" fill="#7b868d"/><circle cx="707.9" cy="247.2" r="13.3" fill="#1b2125"/><circle cx="707.9" cy="249.4" r="10.2" fill="#22292d"/><circle cx="707.9" cy="249.4" r="6.2" fill="#9aa4a9"/><circle cx="707.9" cy="249.4" r="2.2" fill="#5f686d"/><circle cx="625.9" cy="247.2" r="13.3" fill="#1b2125"/><circle cx="625.9" cy="249.4" r="10.2" fill="#22292d"/><circle cx="625.9" cy="249.4" r="6.2" fill="#9aa4a9"/><circle cx="625.9" cy="249.4" r="2.2" fill="#5f686d"/><ellipse cx="389.4" cy="277.0" rx="18.6" ry="2.5" fill="#000" opacity="0.18"/><path d="M378.2 239.7L374.9 256.3L370.8 272.8" fill="none" stroke="#1d252c" stroke-width="5.38" stroke-linecap="round" stroke-linejoin="round"/><path d="M367.9 272.0L373.7 272.0L374.5 275.7L367.1 275.7Z" fill="#20262a"/><path d="M378.2 220.7L374.9 230.6L372.9 238.9" fill="none" stroke="#254550" stroke-width="3.52" stroke-linecap="round" stroke-linejoin="round"/><path d="M380.3 239.7L384.0 256.3L386.1 273.3" fill="none" stroke="#27313a" stroke-width="5.38" stroke-linecap="round" stroke-linejoin="round"/><path d="M383.2 272.0L390.2 272.4L391.1 275.7L383.2 275.7Z" fill="#20262a"/><path d="M374.9 218.2L382.4 217.8L384.4 227.3L384.0 236.4L385.7 246.4L372.9 245.5L374.1 235.6L373.7 226.5Z" fill="#2f5866"/><path d="M379.9 220.7L382.8 230.6L385.7 237.7" fill="none" stroke="#2f5866" stroke-width="3.52" stroke-linecap="round" stroke-linejoin="round"/><rect x="365.8" y="235.6" width="5.8" height="9.1" rx="1.2" fill="#c99a45"/><path d="M379.1 217.8L379.5 214.9" fill="none" stroke="#c99a7a" stroke-width="2.90" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="379.5" cy="211.4" rx="3.9" ry="4.9" fill="#c99a7a"/><ellipse cx="377.8" cy="210.0" rx="4.1" ry="4.1" fill="#2b2018"/><ellipse cx="24.0" cy="336.4" rx="184.0" ry="11.2" fill="#000" opacity="0.3"/><path d="M-153.6 309.2L-155.2 277.2Q-154.4 262.0 -128.0 259.6L-73.6 256.4Q-44.0 229.2 -8.0 224.4L60.0 222.0Q84.0 222.8 120.0 253.2L177.6 262.8Q197.6 266.0 200.0 282.0L200.0 304.4Q198.4 311.6 188.8 311.6L-145.6 311.6Q-153.6 311.6 -153.6 309.2Z" fill="#b04a3b"/><path d="M-152.0 311.6L196.0 311.6L198.4 294.0L-154.4 294.0Z" fill="#000" opacity="0.16"/><path d="M-124.0 263.6L172.0 266.0L172.0 269.2L-124.0 266.8Z" fill="#fff" opacity="0.22"/><path d="M-62.4 255.6Q-38.4 233.2 -6.4 229.2L57.6 227.6Q78.4 228.4 107.2 254.0Z" fill="#33444c"/><path d="M-40.0 251.6L0.0 231.6L24.0 231.6L-16.0 251.6Z" fill="#fff" opacity="0.18"/><path d="M22.4 255.6L28.8 227.6L35.2 227.6L29.6 255.6Z" fill="#b04a3b"/><path d="M26.4 304.4L24.8 258.0" stroke="#000" stroke-opacity="0.25" stroke-width="1.60"/><path d="M110.4 304.4L108.8 258.0" stroke="#000" stroke-opacity="0.25" stroke-width="1.60"/><rect x="61.6" y="275.6" width="14.4" height="2.8" rx="1.2" fill="#000" opacity="0.35"/><rect x="-26.4" y="275.6" width="14.4" height="2.8" rx="1.2" fill="#000" opacity="0.35"/><path d="M185.6 270.8L199.2 274.0L200.0 280.4L184.0 278.8Z" fill="#f6efd6"/><path d="M-155.2 267.6L-142.4 266.0L-142.4 275.6L-155.2 276.4Z" fill="#9e2b22"/><path d="M104.0 256.4L116.0 251.6L120.0 259.6L105.6 261.2Z" fill="#8d3b2f"/><circle cx="-81.6" cy="306.0" r="34.4" fill="#1b2125"/><circle cx="-81.6" cy="311.6" r="26.4" fill="#22292d"/><circle cx="-81.6" cy="311.6" r="16.0" fill="#9aa4a9"/><circle cx="-81.6" cy="311.6" r="5.6" fill="#5f686d"/><circle cx="129.6" cy="306.0" r="34.4" fill="#1b2125"/><circle cx="129.6" cy="311.6" r="26.4" fill="#22292d"/><circle cx="129.6" cy="311.6" r="16.0" fill="#9aa4a9"/><circle cx="129.6" cy="311.6" r="5.6" fill="#5f686d"/><path d="M-6800.0 384.0L7600.0 384.0L800.0 500.0L0.0 500.0Z" fill="url(#st-pave)"/><path d="M-7541.2 401.9L8341.2 401.9L7600.0 384.0L-6800.0 384.0Z" fill="#b9b5ab"/><path d="M0 384.0H800" stroke="#8f8b82" stroke-width="1.5"/><path d="M-1625.0 536.2L-791.2 401.9" stroke="#aaa293" stroke-width="1.2"/><path d="M-950.0 536.2L-394.1 401.9" stroke="#aaa293" stroke-width="1.2"/><path d="M-275.0 536.2L2.9 401.9" stroke="#aaa293" stroke-width="1.2"/><path d="M1075.0 536.2L797.1 401.9" stroke="#aaa293" stroke-width="1.2"/><path d="M1750.0 536.2L1194.1 401.9" stroke="#aaa293" stroke-width="1.2"/><path d="M2425.0 536.2L1591.2 401.9" stroke="#aaa293" stroke-width="1.2"/><path d="M0 464.6H800" stroke="#aaa293" stroke-width="1.2"/><path d="M171.2 431.2L628.8 431.2L601.5 404.8L198.5 404.8Z" fill="url(#st-dots)"/></symbol></defs><use href="#street-scene" width="800" height="500"/></svg></div>
-        <div><p class="sim-label">Narrowed Side Vision</p><svg viewBox="0 0 800 500" role="img" aria-label="The same street with narrowed side vision: only the person crossing ahead can be seen. Both cars are lost in the darkness at the edges."><defs><filter id="tv-blur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="7"/></filter><radialGradient id="tv-ring" cx="395" cy="245" r="330" gradientUnits="userSpaceOnUse"><stop offset="0.3" stop-color="#000"/><stop offset="0.45" stop-color="#fff"/></radialGradient><mask id="tv-mask"><rect width="800" height="500" fill="url(#tv-ring)"/></mask><radialGradient id="tv-dark" cx="395" cy="245" r="330" gradientUnits="userSpaceOnUse"><stop offset="0.27" stop-color="#05090b" stop-opacity="0"/><stop offset="0.37" stop-color="#05090b" stop-opacity="0.4"/><stop offset="0.5" stop-color="#05090b" stop-opacity="0.95"/><stop offset="0.6" stop-color="#05090b" stop-opacity="1"/></radialGradient></defs><use href="#street-scene" width="800" height="500"/><use href="#street-scene" width="800" height="500" filter="url(#tv-blur)" mask="url(#tv-mask)"/><rect width="800" height="500" fill="url(#tv-dark)"/></svg></div>
+        <div><p class="sim-label">Full Side Vision</p><picture><source type="image/webp" srcset="assets/img/crossing-full.webp"><img class="sim-photo" src="assets/img/crossing-full.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="A street crossing seen from the curb. A zebra crosswalk leads to a shop front. A cyclist and a car approach from the left, and a blue tram approaches from the right."></picture></div>
+        <div><p class="sim-label">Narrowed Side Vision</p><picture><source type="image/webp" srcset="assets/img/crossing-tunnel.webp"><img class="sim-photo" src="assets/img/crossing-tunnel.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="The same crossing with narrowed side vision. Only the crosswalk and the shop front ahead can be seen. The cyclist, the car and the tram are lost in darkness at the edges."></picture></div>
       </div>
-      <figcaption>A simulated view. As side vision narrows, a crossing can look clear while cars approach unseen from the sides.</figcaption>
+      <figcaption>A simulated view. As side vision narrows, a crossing can look clear while a tram, a car and a cyclist approach unseen from the sides. <span class="credit">AI-generated illustration.</span></figcaption>
     </figure>
     <p>The pace varies widely, even within one family, and when symptoms start can depend partly on the type of PRPF31 change.</p>
     <p>RP can also bring <a href="https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/retinitis-pigmentosa">cataracts and swelling in the retina</a>. Both can be treated, which is one reason regular check-ups matter.</p>
@@ -662,7 +845,7 @@ figure.sim { max-width: none; }
     <h2 id="inheritance-h">Inheritance</h2>
     <p>Everyone has two copies of the PRPF31 gene, one inherited from each biological parent. PRPF31 RP is autosomal dominant: one changed copy of the gene (a mutation) is enough to put someone at risk. Each child of a person who has it has a 50% chance of inheriting it, sons and daughters alike.</p>
     <figure class="dia" id="dia-inheritance">
-      <svg viewBox="0 0 440 426" role="img" aria-label="A parent with the PRPF31 change and a parent without it. Each child gets one copy of the gene from each parent. Of four children, two inherit the change and may or may not develop symptoms, and two do not inherit it."><rect class="box" x="2" y="2" width="206" height="116" rx="14"/><text class="s b" x="105" y="36" text-anchor="middle">Parent with</text><text class="s b" x="105" y="62" text-anchor="middle">the change</text><rect class="off" x="53" y="80" width="48" height="20" rx="10"/><rect class="sage" x="109" y="80" width="48" height="20" rx="10"/><rect class="box" x="232" y="2" width="206" height="116" rx="14"/><text class="s b" x="335" y="36" text-anchor="middle">Parent without</text><text class="s b" x="335" y="62" text-anchor="middle">the change</text><rect class="sage" x="283" y="80" width="48" height="20" rx="10"/><rect class="sage" x="339" y="80" width="48" height="20" rx="10"/><path class="ln" d="M208 60H232M220 60V140H24"/><path class="ln" d="M24 140V364"/><path class="ln" d="M24 172H44"/><rect class="off" x="50" y="162" width="48" height="20" rx="10"/><rect class="sage" x="106" y="162" width="48" height="20" rx="10"/><path class="ln" d="M24 236H44"/><rect class="off" x="50" y="226" width="48" height="20" rx="10"/><rect class="sage" x="106" y="226" width="48" height="20" rx="10"/><path class="ln" d="M24 300H44"/><rect class="sage" x="50" y="290" width="48" height="20" rx="10"/><rect class="sage" x="106" y="290" width="48" height="20" rx="10"/><path class="ln" d="M24 364H44"/><rect class="sage" x="50" y="354" width="48" height="20" rx="10"/><rect class="sage" x="106" y="354" width="48" height="20" rx="10"/><path class="ln thin" d="M168 158H176V250H168"/><text class="s b" x="192" y="185" text-anchor="start">Inherited</text><text class="s" x="192" y="211" text-anchor="start">may or may not</text><text class="s" x="192" y="237" text-anchor="start">have symptoms</text><path class="ln thin" d="M168 286H176V378H168"/><text class="s b" x="192" y="339" text-anchor="start">Not inherited</text><rect class="off" x="2" y="400" width="44" height="20" rx="10"/><text class="s" x="56" y="416" text-anchor="start">Changed copy</text><rect class="sage" x="232" y="400" width="44" height="20" rx="10"/><text class="s" x="286" y="416" text-anchor="start">Working copy</text></svg>
+      <svg viewBox="0 0 440 426" role="img" aria-label="A parent with the PRPF31 change and a parent without it. Each child gets one copy of the gene from each parent. Of four children, two inherit the change and may or may not develop symptoms, and two do not inherit it."><rect class="box" x="2" y="2" width="206" height="116" rx="14"/><text class="s b" x="105" y="36" text-anchor="middle">Parent with</text><text class="s b" x="105" y="62" text-anchor="middle">the change</text><rect class="off" x="53" y="80" width="48" height="20" rx="10"/><rect class="blue" x="109" y="80" width="48" height="20" rx="10"/><rect class="box" x="232" y="2" width="206" height="116" rx="14"/><text class="s b" x="335" y="36" text-anchor="middle">Parent without</text><text class="s b" x="335" y="62" text-anchor="middle">the change</text><rect class="blue" x="283" y="80" width="48" height="20" rx="10"/><rect class="blue" x="339" y="80" width="48" height="20" rx="10"/><path class="ln" d="M208 60H232M220 60V140H24"/><path class="ln" d="M24 140V364"/><path class="ln" d="M24 172H44"/><rect class="off" x="50" y="162" width="48" height="20" rx="10"/><rect class="blue" x="106" y="162" width="48" height="20" rx="10"/><path class="ln" d="M24 236H44"/><rect class="off" x="50" y="226" width="48" height="20" rx="10"/><rect class="blue" x="106" y="226" width="48" height="20" rx="10"/><path class="ln" d="M24 300H44"/><rect class="blue" x="50" y="290" width="48" height="20" rx="10"/><rect class="blue" x="106" y="290" width="48" height="20" rx="10"/><path class="ln" d="M24 364H44"/><rect class="blue" x="50" y="354" width="48" height="20" rx="10"/><rect class="blue" x="106" y="354" width="48" height="20" rx="10"/><path class="ln thin" d="M168 158H176V250H168"/><text class="s b" x="192" y="185" text-anchor="start">Inherited</text><text class="s" x="192" y="211" text-anchor="start">may or may not</text><text class="s" x="192" y="237" text-anchor="start">have symptoms</text><path class="ln thin" d="M168 286H176V378H168"/><text class="s b" x="192" y="339" text-anchor="start">Not inherited</text><rect class="off" x="2" y="400" width="44" height="20" rx="10"/><text class="s" x="56" y="416" text-anchor="start">Changed copy</text><rect class="blue" x="232" y="400" width="44" height="20" rx="10"/><text class="s" x="286" y="416" text-anchor="start">Working copy</text></svg>
       <figcaption>Each child has a 50% chance of inheriting the change. Some who inherit it never develop symptoms but can still pass it on.</figcaption>
     </figure>
     <p>What makes PRPF31 unusual is that some people with a PRPF31 change never lose any sight. This is called <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7065041/">incomplete penetrance</a>. In some people the healthy copy of the gene works harder and makes up most of the shortfall. Inherited differences act like a dimmer on the healthy copy and help decide who is affected. The best confirmed is a stretch of repeated DNA right next to the gene called MSR1: four copies of the repeat on the healthy copy, instead of three, are linked to staying symptom-free. Another is a gene called CNOT3, which can act as a brake on PRPF31. Researchers are still working out how these and other factors combine. So the condition can seem to skip a generation: a parent with normal sight can still pass it on.</p>
@@ -858,23 +1041,6 @@ figure.sim { max-width: none; }
 </footer>
 
 <script>
-(function () {
-  var root = document.documentElement;
-  var buttons = document.querySelectorAll('.textsize button');
-  function apply(size) {
-    if (size === 'standard') { root.removeAttribute('data-size'); } else { root.setAttribute('data-size', size); }
-    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.size === size)); });
-  }
-  var saved = null;
-  try { saved = localStorage.getItem('prpf31-text-size'); } catch (e) {}
-  if (saved === 'large' || saved === 'larger') { apply(saved); }
-  buttons.forEach(function (b) {
-    b.addEventListener('click', function () {
-      apply(b.dataset.size);
-      try { localStorage.setItem('prpf31-text-size', b.dataset.size); } catch (e) {}
-    });
-  });
-})();
 
 (function () {
   var nav = document.querySelector('.sitenav');
@@ -919,6 +1085,27 @@ figure.sim { max-width: none; }
     if (open && open.contains(document.activeElement)) { open.querySelector('.group-toggle').focus(); }
     else if (menuOpen) { toggle.focus(); }
   });
+})();
+
+(function () {
+  var bar = document.querySelector('.sitebar');
+  var logo = document.querySelector('.brand');
+  if (bar && logo && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { bar.classList.toggle('is-stuck', !e.isIntersecting); });
+    }, { rootMargin: '-' + Math.round(bar.offsetHeight) + 'px 0px 0px 0px' }).observe(logo);
+  } else if (bar) { bar.classList.add('is-stuck'); }
+
+  var art = document.querySelector('.hero-art');
+  if (art) { art.classList.add('play'); }
+
+  var root = document.documentElement;
+  if (!root.classList.contains('motion') || !('IntersectionObserver' in window)) { return; }
+  /* Reveal one whole section at a time */
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+  document.querySelectorAll('main section').forEach(function (s) { s.classList.add('rv'); io.observe(s); });
 })();
 </script>
 </body>
