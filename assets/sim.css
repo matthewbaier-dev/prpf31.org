@@ -1,4 +1,4 @@
-/* PRPF31.org vision simulations: side vision loss, night blindness and cataract glare. */
+/* PRPF31 Vision Loss Simulator: side vision loss, night blindness and cataract glare. */
 .sim-scene { margin: 1.5rem 0 1.75rem; }
 .sim-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .sim-pair { display: grid; gap: 1.25rem 1.5rem; }
@@ -29,6 +29,9 @@
 .sim-view.is-cataract .sim-glare { display: block; filter: url(#cat-glare); mix-blend-mode: screen; opacity: 1; }
 .sim-view.is-cataract .sim-glare.night { opacity: 1; }
 .sim-view.is-cataract .sim-bloom { opacity: 0.35; }
+
+/* Bright windows: switch to the dazzled version of the photo */
+.sim-view:not(.is-bright) .dazzle, .sim-view.is-bright .lit { display: none !important; }
 
 /* Controls */
 html:not(.js) .sim-control { display: none; }
