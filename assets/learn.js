@@ -105,7 +105,7 @@
       var open = el.querySelector('[data-next-open]');
       if (open && next !== null) {
         open.textContent = 'continue with step ' + next;
-        open.setAttribute('href', '/learn/stage-' + stageOf(next) + '/#step-' + next);
+        open.setAttribute('href', '/learn/chapter-' + stageOf(next) + '/#step-' + next);
       }
     });
     document.querySelectorAll('[data-course-done]').forEach(function (el) { el.hidden = !all; });
@@ -125,10 +125,10 @@
         cont.setAttribute('href', cont.getAttribute('data-href'));
       } else if (next === null) {
         cont.firstChild.nodeValue = 'You finished all ' + TOTAL + ' steps ';
-        cont.setAttribute('href', '#stages');
+        cont.setAttribute('href', '#chapters');
       } else {
         cont.firstChild.nodeValue = 'Continue with step ' + next + ' ';
-        cont.setAttribute('href', '/learn/stage-' + stageOf(next) + '/#step-' + next);
+        cont.setAttribute('href', '/learn/chapter-' + stageOf(next) + '/#step-' + next);
       }
       if (arrow) { cont.appendChild(arrow); }
     }
