@@ -5,7 +5,7 @@
 @media (min-width: 40rem) { .sim-pair { grid-template-columns: 1fr 1fr; } }
 .sim-label { font-weight: 700; font-size: 1.15rem; margin: 0 0 0.4rem; }
 .sim-photo { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: var(--shadow); }
-.sim-view { position: relative; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); background: #000; --r: 35.7%; --f: 9%; --cx: 50%; --cy: 55%; }
+.sim-view { position: relative; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); background: #000; --rn: 35.7; --fn: 9; --u: 1%; --r: calc(var(--rn) * var(--u)); --f: calc(var(--fn) * var(--u)); --cx: 50%; --cy: 55%; }
 .sim-view .sim-photo { border-radius: 0; box-shadow: none; }
 .sim-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 
@@ -13,7 +13,9 @@
 .sim-scene:not(.is-night) .night, .sim-scene.is-night .day { display: none !important; }
 
 /* Side vision loss: dark, softly blurred edge */
-.sim-blur { -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); -webkit-mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r) - 6%), #000 calc(var(--r) + 3%)); mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r) - 6%), #000 calc(var(--r) + 3%)); }
+.sim-blur { -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); -webkit-mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r) - 3 * var(--u)), #000 calc(var(--r) + var(--f))); mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r) - 3 * var(--u)), #000 calc(var(--r) + var(--f))); }
+/* fades the whole loss out near the "less" end of the slider (set by sim.js) */
+.sim-blur, .sim-dark, .sim-rimlight { opacity: var(--fade, 1); }
 .sim-dark { background: radial-gradient(circle at var(--cx) var(--cy), rgba(0, 0, 0, 0) var(--r), rgba(0, 0, 0, 0.97) calc(var(--r) + var(--f))); }
 
 /* Night blindness on the RP side: dark tones sink into black, lights spread a little */
@@ -22,11 +24,11 @@
 
 /* Cataract: glare spreads out from bright areas, the rest of the scene is dazzled darker, the centre blurs */
 .sim-cblur, .sim-glare { display: none; }
-.sim-view.is-cataract .sim-base { filter: brightness(0.6) contrast(0.92) blur(0.8px); }
-.sim-view.is-cataract .sim-nightbase { filter: url(#rp-night) brightness(0.85) blur(0.8px); }
-.sim-view.is-cataract .sim-cblur { display: block; filter: brightness(0.6) contrast(0.92) blur(4px); -webkit-mask-image: radial-gradient(circle at var(--cx) var(--cy), #000 0%, #000 12%, transparent 38%); mask-image: radial-gradient(circle at var(--cx) var(--cy), #000 0%, #000 12%, transparent 38%); }
-.sim-view.is-cataract .sim-cblur.night { filter: url(#rp-night) brightness(0.85) blur(4px); }
-.sim-view.is-cataract .sim-glare { display: block; filter: url(#cat-glare); mix-blend-mode: screen; opacity: 1; }
+.sim-view.is-cataract .sim-base { filter: brightness(0.8) contrast(0.82) blur(0.4px); }
+.sim-view.is-cataract .sim-nightbase { filter: url(#rp-night) brightness(0.9) blur(0.4px); }
+.sim-view.is-cataract .sim-cblur { display: block; filter: brightness(0.8) contrast(0.82) blur(2.2px); -webkit-mask-image: radial-gradient(circle at var(--cx) var(--cy), #000 0%, #000 calc(8 * var(--u)), transparent calc(30 * var(--u))); mask-image: radial-gradient(circle at var(--cx) var(--cy), #000 0%, #000 calc(8 * var(--u)), transparent calc(30 * var(--u))); }
+.sim-view.is-cataract .sim-cblur.night { filter: url(#rp-night) brightness(0.9) blur(2.2px); }
+.sim-view.is-cataract .sim-glare { display: block; filter: url(#cat-glare); mix-blend-mode: screen; opacity: 0.85; }
 .sim-view.is-cataract .sim-glare.night { opacity: 1; }
 .sim-view.is-cataract .sim-bloom { opacity: 0.35; }
 
@@ -58,3 +60,31 @@ html:not(.js) .sim-control { display: none; }
   .sim-range::-moz-range-thumb { border-color: #FDCB72; }
   .sim-check input { accent-color: #FDCB72; }
 }
+
+/* Moving eyes: the clear area jumps the way our eyes do; the trace version lets recent spots fade out over a second */
+@property --cx { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+@property --cy { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+.sim-view.is-eyes { transition: --cx 45ms linear, --cy 45ms linear; }
+.sim-view[data-eyes-mode="trace"] .sim-dark { -webkit-mask-composite: source-in; mask-composite: intersect; }
+.sim-eyes-note { margin: 0.5rem 0 0; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .sim-view.is-eyes { transition: none; } }
+
+/* Review page: two RP views side by side, one set of controls */
+.sim-review-pair { display: grid; gap: 1.25rem 1.5rem; }
+@media (min-width: 40rem) { .sim-review-pair { grid-template-columns: 1fr 1fr; } }
+.sim-rate { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; margin: 0.6rem 0 0; padding: 0; border: 0; }
+.sim-rate legend { font-weight: 700; margin-bottom: 0.4rem; padding: 0; }
+.sim-draft { border-left: 4px solid var(--gold); padding: 0.2rem 0 0.2rem 1rem; }
+
+/* Outer rim: faint vision left at the far edge, so the loss looks like a dark ring around the center.
+   A thin band at the sides and bottom (none at the top), where the far periphery tends to last longest.
+   The rim only thins the darkness, so once the clear area reaches the edge there is nothing left for it to change. */
+.sim-view { --rim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='1.2 1.6'/%3E%3C/filter%3E%3Crect width='100' height='100' fill='%23000' fill-opacity='0.5'/%3E%3Cpath d='M97.24 30.00 L97.17 35.07 L97.07 38.63 L96.92 41.77 L96.73 44.66 L96.51 47.37 L96.25 49.94 L95.95 52.41 L95.62 54.77 L95.24 57.04 L94.83 59.24 L94.36 61.36 L93.86 63.40 L93.30 65.38 L92.69 67.27 L92.03 69.10 L91.32 70.85 L90.55 72.52 L89.74 74.12 L88.88 75.64 L87.98 77.10 L87.03 78.49 L86.05 79.81 L85.03 81.07 L83.98 82.28 L82.90 83.44 L81.79 84.55 L80.65 85.62 L79.48 86.64 L78.28 87.63 L77.04 88.57 L75.77 89.47 L74.46 90.32 L73.11 91.13 L71.71 91.87 L70.25 92.55 L68.74 93.16 L67.17 93.70 L65.53 94.16 L63.82 94.53 L62.02 94.82 L60.13 95.03 L58.11 95.14 L55.93 95.18 L53.48 95.14 L50.00 95.04 L46.54 94.87 L44.11 94.66 L41.98 94.40 L40.02 94.11 L38.17 93.80 L36.41 93.47 L34.72 93.13 L33.08 92.78 L31.48 92.42 L29.91 92.04 L28.37 91.65 L26.85 91.22 L25.36 90.76 L23.89 90.26 L22.44 89.69 L21.03 89.05 L19.65 88.32 L18.31 87.50 L17.03 86.58 L15.81 85.54 L14.65 84.39 L13.56 83.13 L12.55 81.75 L11.62 80.26 L10.77 78.66 L10.00 76.96 L9.30 75.18 L8.69 73.31 L8.14 71.38 L7.66 69.39 L7.23 67.34 L6.86 65.25 L6.52 63.12 L6.22 60.95 L5.94 58.74 L5.69 56.49 L5.45 54.19 L5.23 51.83 L5.03 49.40 L4.84 46.87 L4.67 44.22 L4.52 41.41 L4.39 38.36 L4.30 34.91 L4.24 30.00 L4.21 8.75 L4.19 3.21 L4.20 -0.68 L4.23 -3.77 L4.29 -6.38 L4.38 -8.65 L4.49 -10.66 L4.62 -12.47 L4.78 -14.12 L4.97 -15.64 L5.17 -17.04 L5.38 -18.36 L5.61 -19.59 L5.85 -20.77 L6.10 -21.88 L6.37 -22.95 L6.64 -23.97 L6.93 -24.95 L7.24 -25.90 L7.56 -26.81 L7.91 -27.69 L8.29 -28.52 L8.70 -29.31 L9.14 -30.06 L9.63 -30.76 L10.16 -31.40 L10.73 -32.00 L11.36 -32.54 L12.04 -33.02 L12.77 -33.46 L13.56 -33.85 L14.40 -34.19 L15.30 -34.50 L16.26 -34.77 L17.29 -35.02 L18.40 -35.25 L19.59 -35.46 L20.88 -35.67 L22.30 -35.87 L23.90 -36.07 L25.73 -36.27 L27.90 -36.46 L30.66 -36.64 L34.61 -36.81 L50.00 -36.96 L65.45 -37.08 L69.50 -37.17 L72.34 -37.20 L74.61 -37.18 L76.51 -37.10 L78.15 -36.94 L79.58 -36.71 L80.85 -36.40 L81.97 -36.01 L82.97 -35.54 L83.86 -35.00 L84.64 -34.40 L85.34 -33.73 L85.97 -33.02 L86.53 -32.27 L87.04 -31.50 L87.52 -30.72 L87.96 -29.93 L88.39 -29.15 L88.80 -28.39 L89.23 -27.66 L89.65 -26.94 L90.09 -26.25 L90.55 -25.58 L91.03 -24.92 L91.52 -24.27 L92.02 -23.62 L92.54 -22.95 L93.05 -22.24 L93.57 -21.49 L94.07 -20.67 L94.55 -19.78 L95.01 -18.78 L95.43 -17.67 L95.82 -16.43 L96.16 -15.05 L96.46 -13.49 L96.71 -11.73 L96.91 -9.74 L97.06 -7.46 L97.17 -4.81 L97.24 -1.64 L97.27 2.36 L97.27 8.07 Z' fill='%23000' filter='url(%23b)'/%3E%3C/svg%3E");
+  --rim-lift: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='1.2 1.6'/%3E%3C/filter%3E%3Cmask id='m'%3E%3Crect width='100' height='100' fill='%23fff'/%3E%3Cpath d='M97.24 30.00 L97.17 35.07 L97.07 38.63 L96.92 41.77 L96.73 44.66 L96.51 47.37 L96.25 49.94 L95.95 52.41 L95.62 54.77 L95.24 57.04 L94.83 59.24 L94.36 61.36 L93.86 63.40 L93.30 65.38 L92.69 67.27 L92.03 69.10 L91.32 70.85 L90.55 72.52 L89.74 74.12 L88.88 75.64 L87.98 77.10 L87.03 78.49 L86.05 79.81 L85.03 81.07 L83.98 82.28 L82.90 83.44 L81.79 84.55 L80.65 85.62 L79.48 86.64 L78.28 87.63 L77.04 88.57 L75.77 89.47 L74.46 90.32 L73.11 91.13 L71.71 91.87 L70.25 92.55 L68.74 93.16 L67.17 93.70 L65.53 94.16 L63.82 94.53 L62.02 94.82 L60.13 95.03 L58.11 95.14 L55.93 95.18 L53.48 95.14 L50.00 95.04 L46.54 94.87 L44.11 94.66 L41.98 94.40 L40.02 94.11 L38.17 93.80 L36.41 93.47 L34.72 93.13 L33.08 92.78 L31.48 92.42 L29.91 92.04 L28.37 91.65 L26.85 91.22 L25.36 90.76 L23.89 90.26 L22.44 89.69 L21.03 89.05 L19.65 88.32 L18.31 87.50 L17.03 86.58 L15.81 85.54 L14.65 84.39 L13.56 83.13 L12.55 81.75 L11.62 80.26 L10.77 78.66 L10.00 76.96 L9.30 75.18 L8.69 73.31 L8.14 71.38 L7.66 69.39 L7.23 67.34 L6.86 65.25 L6.52 63.12 L6.22 60.95 L5.94 58.74 L5.69 56.49 L5.45 54.19 L5.23 51.83 L5.03 49.40 L4.84 46.87 L4.67 44.22 L4.52 41.41 L4.39 38.36 L4.30 34.91 L4.24 30.00 L4.21 8.75 L4.19 3.21 L4.20 -0.68 L4.23 -3.77 L4.29 -6.38 L4.38 -8.65 L4.49 -10.66 L4.62 -12.47 L4.78 -14.12 L4.97 -15.64 L5.17 -17.04 L5.38 -18.36 L5.61 -19.59 L5.85 -20.77 L6.10 -21.88 L6.37 -22.95 L6.64 -23.97 L6.93 -24.95 L7.24 -25.90 L7.56 -26.81 L7.91 -27.69 L8.29 -28.52 L8.70 -29.31 L9.14 -30.06 L9.63 -30.76 L10.16 -31.40 L10.73 -32.00 L11.36 -32.54 L12.04 -33.02 L12.77 -33.46 L13.56 -33.85 L14.40 -34.19 L15.30 -34.50 L16.26 -34.77 L17.29 -35.02 L18.40 -35.25 L19.59 -35.46 L20.88 -35.67 L22.30 -35.87 L23.90 -36.07 L25.73 -36.27 L27.90 -36.46 L30.66 -36.64 L34.61 -36.81 L50.00 -36.96 L65.45 -37.08 L69.50 -37.17 L72.34 -37.20 L74.61 -37.18 L76.51 -37.10 L78.15 -36.94 L79.58 -36.71 L80.85 -36.40 L81.97 -36.01 L82.97 -35.54 L83.86 -35.00 L84.64 -34.40 L85.34 -33.73 L85.97 -33.02 L86.53 -32.27 L87.04 -31.50 L87.52 -30.72 L87.96 -29.93 L88.39 -29.15 L88.80 -28.39 L89.23 -27.66 L89.65 -26.94 L90.09 -26.25 L90.55 -25.58 L91.03 -24.92 L91.52 -24.27 L92.02 -23.62 L92.54 -22.95 L93.05 -22.24 L93.57 -21.49 L94.07 -20.67 L94.55 -19.78 L95.01 -18.78 L95.43 -17.67 L95.82 -16.43 L96.16 -15.05 L96.46 -13.49 L96.71 -11.73 L96.91 -9.74 L97.06 -7.46 L97.17 -4.81 L97.24 -1.64 L97.27 2.36 L97.27 8.07 Z' fill='%23000' filter='url(%23b)'/%3E%3C/mask%3E%3Crect width='100' height='100' fill='%23000' mask='url(%23m)'/%3E%3C/svg%3E"); }
+.sim-view.is-rim .sim-dark { -webkit-mask-image: var(--rim); mask-image: var(--rim); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.sim-rimlight { display: none; }
+.sim-view.is-rim .sim-rimlight { display: block; -webkit-backdrop-filter: brightness(1.2) contrast(1.9) saturate(0.7); backdrop-filter: brightness(1.2) contrast(1.9) saturate(0.7);
+  -webkit-mask-image: var(--rim-lift), radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r) + 0.6 * var(--f)), #000 calc(var(--r) + 1.6 * var(--f)));
+  mask-image: var(--rim-lift), radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r) + 0.6 * var(--f)), #000 calc(var(--r) + 1.6 * var(--f)));
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in; mask-composite: intersect; }

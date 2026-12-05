@@ -110,6 +110,8 @@ html:not(.js) .sitenav { display: none; }
 .sitebar .group-list a:hover, .sitebar .group-link:hover { text-decoration: underline; }
 .sitebar .group-link { font-weight: 700; }
 .sitebar .group-link.is-current { color: #1F4E7A; }
+.sitebar .group-list a[aria-current="page"] { font-weight: 700; color: #1F4E7A; }
+.menu-group:has(.group-toggle.is-current) .group-label { color: #1F4E7A; }
 @container (min-width: 36rem) { .menu-panel { grid-template-columns: 1fr 1fr; } }
 @container (min-width: 66rem) {
   .menu-toggle, .group-label { display: none; }
@@ -127,6 +129,8 @@ html:not(.js) .sitenav { display: none; }
   .sitebar .group-link:hover { text-decoration: none; }
   .sitebar .group-link.is-current { background: var(--navy); color: #F8F4E9; }
   .sitebar .group-link.is-current:hover { background: var(--blue); }
+  .group-toggle.is-current { background: var(--navy); color: #F8F4E9; }
+  .group-toggle.is-current:hover, .group-toggle.is-current[aria-expanded="true"] { background: var(--blue); }
 }
 
 /* ---------- Page header ---------- */

@@ -21,7 +21,7 @@
 <link rel="preload" href="/assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/learn.css">
 <script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="/assets/sim.css">
+<link rel="stylesheet" href="/assets/sim.css?v=20261204h">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -33,14 +33,14 @@
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-panel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button>
       <div class="menu-panel" id="menu-panel">
         <div class="menu-group">
-          <button type="button" class="group-toggle" aria-expanded="false" aria-controls="menu-about">About PRPF31</button>
-          <p class="group-label" id="menu-about-label">About PRPF31</p>
-          <ul class="group-list" id="menu-about" aria-labelledby="menu-about-label"><li><a href="/#what-is-prpf31">PRPF31 Explained</a></li><li><a href="/#symptoms">Symptoms</a></li><li><a href="/vision-loss-simulator/">Vision Loss Simulator</a></li><li><a href="/#inheritance">Inheritance</a></li></ul>
+          <button type="button" class="group-toggle is-current" aria-expanded="false" aria-controls="menu-learn">Learn</button>
+          <p class="group-label" id="menu-learn-label">Learn</p>
+          <ul class="group-list" id="menu-learn" aria-labelledby="menu-learn-label"><li><a href="/learn/">PRPF31 Academy</a></li><li><a href="/#what-is-prpf31">PRPF31 Explained</a></li><li><a href="/#symptoms">Symptoms</a></li><li><a href="/#inheritance">Inheritance</a></li><li><a href="/vision-loss-simulator/" aria-current="page">Vision Loss Simulator</a></li></ul>
         </div>
         <div class="menu-group">
-          <button type="button" class="group-toggle" aria-expanded="false" aria-controls="menu-care">Testing &amp; Care</button>
-          <p class="group-label" id="menu-care-label">Testing &amp; Care</p>
-          <ul class="group-list" id="menu-care" aria-labelledby="menu-care-label"><li><a href="/#genetic-testing">Genetic Testing</a></li><li><a href="/#next-steps">Next Steps</a></li></ul>
+          <button type="button" class="group-toggle" aria-expanded="false" aria-controls="menu-community">Community</button>
+          <p class="group-label" id="menu-community-label">Community</p>
+          <ul class="group-list" id="menu-community" aria-labelledby="menu-community-label"><li><a href="/#community">Our Private Group</a></li><li><a href="/#why-organize">Why We Organize</a></li></ul>
         </div>
         <div class="menu-group">
           <button type="button" class="group-toggle" aria-expanded="false" aria-controls="menu-research">Research &amp; Trials</button>
@@ -48,11 +48,11 @@
           <ul class="group-list" id="menu-research" aria-labelledby="menu-research-label"><li><a href="/#why-prpf31-is-different">Why PRPF31 Is Different</a></li><li><a href="/#treatment-research">Research</a></li><li><a href="/#which-trials">Which Trials Fit You</a></li></ul>
         </div>
         <div class="menu-group">
-          <button type="button" class="group-toggle" aria-expanded="false" aria-controls="menu-community">Community</button>
-          <p class="group-label" id="menu-community-label">Community</p>
-          <ul class="group-list" id="menu-community" aria-labelledby="menu-community-label"><li><a href="/#why-organize">Why We Organize</a></li><li><a href="/#community">Our Private Group</a></li><li><a href="/#about">About Us</a></li></ul>
+          <button type="button" class="group-toggle" aria-expanded="false" aria-controls="menu-care">Testing &amp; Care</button>
+          <p class="group-label" id="menu-care-label">Testing &amp; Care</p>
+          <ul class="group-list" id="menu-care" aria-labelledby="menu-care-label"><li><a href="/#genetic-testing">Genetic Testing</a></li><li><a href="/#next-steps">Next Steps</a></li></ul>
         </div>
-        <div class="menu-group menu-single"><a class="group-link" href="/learn/">Learn</a></div>
+        <div class="menu-group menu-single"><a class="group-link" href="/#about">About</a></div>
         <div class="menu-group menu-single"><a class="group-link" href="/#faq">Questions</a></div>
       </div>
     </nav>
@@ -61,7 +61,7 @@
 
 <header class="lp-hero">
   <div class="wrap lp-hero-inner">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Vision Loss Simulator</li></ol></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Learn</a></li><li aria-current="page">Vision Loss Simulator</li></ol></nav>
     <p class="eyebrow">Interactive</p>
     <h1>PRPF31 Vision Loss Simulator</h1>
     <p class="lede">See how PRPF31 retinitis pigmentosa (RP11) can change what someone sees in everyday places. Use the controls under each picture to change what it shows.</p>
@@ -81,13 +81,13 @@
         <filter id="rp-night" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="0.85" exponent="5.4" offset="0"/><feFuncG type="gamma" amplitude="0.85" exponent="5.4" offset="0"/><feFuncB type="gamma" amplitude="0.85" exponent="5.4" offset="0"/></feComponentTransfer><feColorMatrix type="saturate" values="0.8"/></filter>
         <filter id="cat-glare" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
           <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.2126 0.7152 0.0722 0 0" result="lum"/>
-          <feComponentTransfer in="lum" result="mask"><feFuncA type="table" tableValues="0 0 0 0 0 0 0.05 0.35 0.8 1"/></feComponentTransfer>
+          <feComponentTransfer in="lum" result="mask"><feFuncA type="table" tableValues="0 0 0 0 0 0 0 0.04 0.4 1"/></feComponentTransfer>
           <feComposite in="SourceGraphic" in2="mask" operator="in" result="bright"/>
-          <feGaussianBlur in="bright" stdDeviation="4" result="g1"/>
-          <feGaussianBlur in="bright" stdDeviation="14" result="g2"/>
-          <feGaussianBlur in="bright" stdDeviation="40" result="g3"/>
-          <feMerge result="glow"><feMergeNode in="g3"/><feMergeNode in="g2"/><feMergeNode in="g2"/><feMergeNode in="g1"/></feMerge>
-          <feComponentTransfer in="glow"><feFuncR type="linear" slope="1.5"/><feFuncG type="linear" slope="1.5"/><feFuncB type="linear" slope="1.5"/></feComponentTransfer>
+          <feGaussianBlur in="bright" stdDeviation="3" result="g1"/>
+          <feGaussianBlur in="bright" stdDeviation="12" result="g2"/>
+          <feGaussianBlur in="bright" stdDeviation="34" result="g3"/>
+          <feMerge result="glow"><feMergeNode in="g3"/><feMergeNode in="g2"/><feMergeNode in="g1"/></feMerge>
+          <feComponentTransfer in="glow"><feFuncR type="linear" slope="0.9"/><feFuncG type="linear" slope="0.9"/><feFuncB type="linear" slope="0.9"/></feComponentTransfer>
         </filter>
       </svg>
       <div class="sim-pair">
@@ -116,6 +116,7 @@
             <div class="sim-checks">
               <label class="sim-check"><input type="checkbox" data-sim-toggle="night" data-sim-scope="scene">At night</label>
               <label class="sim-check"><input type="checkbox" data-sim-toggle="cataract">Add a cataract</label>
+              <label class="sim-check"><input type="checkbox" data-sim-toggle="rim">Outer rim</label>
             </div>
             <div class="sim-night-control">
               <label class="sim-control-label" for="street-night">Night blindness</label>
@@ -126,8 +127,10 @@
         </div>
       </div>
     </figure>
+    <p>Side vision loss can also leave faint patches of vision far out at the edge, so the loss looks more like a dark ring around the center. Tick Outer rim to see it. These patches can catch movement, but they are too faint and blurry for detail.</p>
+    <p>The rim isn't the same all the way round, and that's deliberate. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8857617/" target="_blank" rel="noopener">A 2022 study of 152 people with RP<span class="vh"> (opens in a new tab)</span></a> found these patches were most often kept low and toward the outer side of each eye's view, while the top of the field tends to be lost first. Where they fall varies from person to person.</p>
     <p>Night vision is usually the first thing RP affects, because the rods that work in dim light are lost first. Tick At night, then use the night blindness slider to see how a cyclist in dark clothes, a car, a tram or a bollard can disappear while only their lights stand out.</p>
-    <p>Cataracts are common in RP. A cataract scatters light inside the eye, so bright lights dazzle: glare spreads out from them, and the rest of the scene looks darker and loses contrast. The type seen most often in RP also blurs the center of vision, especially in bright light. Cataracts can be treated with surgery, so they're worth asking about at check-ups.</p>
+    <p>Cataracts are common in RP. A cataract scatters light inside the eye, so bright lights dazzle: glare spreads out from them, and the rest of the scene looks darker and loses contrast. The type seen most often in RP also blurs the center of vision, especially in bright light. Tick Add a cataract to see it. Cataracts can be treated with surgery, so they're worth asking about at check-ups.</p>
   </section>
 
   <section class="lp-section" aria-labelledby="room-h">
@@ -141,7 +144,7 @@
         </div>
         <div>
           <p class="sim-label">Vision With RP</p>
-          <div class="sim-view" data-scale="0.78" style="--cx: 47%; --cy: 37%; --r: 27.8%;">
+          <div class="sim-view" data-scale="0.78" style="--cx: 47%; --cy: 37%; --rn: 27.8;">
             <picture class="lit"><source type="image/webp" srcset="/assets/img/meeting-day.webp"><img class="sim-photo sim-base" src="/assets/img/meeting-day.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="The same room with narrowed side vision. Her face and smile can be seen, but her outstretched hand and the wet floor sign are lost in the dark edges. The controls below change the simulation."></picture>
             <picture class="dazzle"><source type="image/webp" srcset="/assets/img/meeting-bright.webp"><img class="sim-photo sim-base" src="/assets/img/meeting-bright.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="The same room with bright windows behind her. The windows glare and she appears as a dark outline, so her face is hard to make out. The controls below change the simulation."></picture>
             <img class="sim-layer sim-cblur lit" src="/assets/img/meeting-day.jpg" loading="lazy" alt="" aria-hidden="true">
@@ -158,13 +161,47 @@
             <div class="sim-checks">
               <label class="sim-check"><input type="checkbox" data-sim-toggle="bright">Bright windows</label>
               <label class="sim-check"><input type="checkbox" data-sim-toggle="cataract">Add a cataract</label>
+              <label class="sim-check"><input type="checkbox" data-sim-toggle="rim">Outer rim</label>
             </div>
           </div>
         </div>
       </div>
     </figure>
     <p>If someone with RP doesn't take your hand, they probably haven't seen it.</p>
-    <p>Bright windows can turn a person into a dark outline. Many people with RP find bright light uncomfortable and see less contrast than other people, even without a cataract. A cataract makes it worse by spreading glare from the window across the person's face. Tick Bright windows to see the effect.</p>
+    <p>Bright windows can turn a person into a dark outline. Many people with RP find bright light uncomfortable and see less contrast than other people, even without a cataract. A cataract makes it worse by spreading glare from the window across the person's face. Tick Bright windows to see the effect. Add a cataract and Outer rim work the same way as in the street scene.</p>
+  </section>
+
+  <section class="lp-section" aria-labelledby="brain-h">
+    <h2 id="brain-h">Why We Sometimes Think We See More Than We Do</h2>
+    <figure class="sim-scene" id="scene-brain" data-eyes-rate="3" data-eyes-trace="2000" data-eyes="on">
+      <div class="sim-review-pair">
+        <div>
+          <p class="sim-label">What We Actually See</p>
+          <div class="sim-view">
+            <picture><source type="image/webp" srcset="/assets/img/crossing-day.webp"><img class="sim-photo sim-base" src="/assets/img/crossing-day.jpg" width="1200" height="800" decoding="async" loading="lazy" alt="The street crossing with narrowed side vision. The clear area jumps from spot to spot as the eyes move."></picture>
+            <div class="sim-layer sim-blur" aria-hidden="true"></div>
+            <div class="sim-layer sim-dark" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div>
+          <p class="sim-label">What Our Brain Pieces Together</p>
+          <div class="sim-view" data-eyes-mode="trace">
+            <picture><source type="image/webp" srcset="/assets/img/crossing-day.webp"><img class="sim-photo sim-base" src="/assets/img/crossing-day.jpg" width="1200" height="800" decoding="async" loading="lazy" alt="The same crossing, with the spots the eyes just looked at fading out slowly, so more of the scene seems visible."></picture>
+            <div class="sim-layer sim-blur" aria-hidden="true"></div>
+            <div class="sim-layer sim-dark" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sim-control">
+        <label class="sim-control-label" for="brain-range">Side vision loss</label>
+        <div class="sim-range-row"><span aria-hidden="true">Less</span><input class="sim-range" data-sim="side" type="range" id="brain-range" min="0" max="100" step="1" value="60"><span aria-hidden="true">More</span></div>
+        <p class="sim-level" data-sim="side" aria-hidden="true">Moderate loss</p>
+        <p class="sim-eyes-note" hidden>Your device is set to reduce motion, so the eyes stay still here.</p>
+      </div>
+    </figure>
+    <p>Our eyes jump from spot to spot several times a second, and the brain combines what each glance takes in into one picture. On the left is what we actually see at any one moment. On the right is the picture our brain pieces together from the last few glances, which is why it can feel as if we see much more than the narrow area that is actually clear.</p>
+    <p>Many of us with RP move our eyes and head more to make up for lost side vision. In one study of people walking a set course, those with RP made about 2.9 quick eye movements a second, against 2.1 for people with typical vision, and moved their heads more. This is how we sometimes spot things the people around us assume we can't see. It also means anything that moves into a gap between glances, like a cyclist or a child, isn't in the picture until we look that way.</p>
+    <p>The pictures show three jumps a second, close to the rate that study measured in people with RP.</p>
   </section>
 
   <section class="lp-section" aria-labelledby="around-h">
@@ -190,7 +227,7 @@
 
   <section class="lp-section sources" aria-labelledby="src-h">
     <h2 id="src-h">Sources</h2>
-    <ol><li><a href="https://www.aao.org/eyenet/article/use-straylight-to-plan-cataract-surgery" target="_blank" rel="noopener">American Academy of Ophthalmology, EyeNet: Use straylight to plan cataract surgery in retinal dystrophy patients.<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://msdmanuals.com/professional/eye-disorders/cataract/cataract" target="_blank" rel="noopener">MSD Manual Professional Version: Cataract.<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://medlineplus.gov/genetics/condition/retinitis-pigmentosa/" target="_blank" rel="noopener">MedlinePlus: Retinitis pigmentosa.<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8038429/" target="_blank" rel="noopener">Factors influencing contrast sensitivity function in eyes with mild cataract. Journal of Clinical Medicine, 2021.<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://www.rnib.org.uk/eye-health/eye-conditions/light-sensitivity" target="_blank" rel="noopener">RNIB: Light sensitivity (photophobia).<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1041666/" target="_blank" rel="noopener">Photoaversion in retinitis pigmentosa. British Journal of Ophthalmology, 1989.<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://www.cnib.ca/en/node/341" target="_blank" rel="noopener">CNIB: Tips for interacting with people who are blind or partially sighted.<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://lighthouseguild.org/?p=16057" target="_blank" rel="noopener">Lighthouse Guild: Practical tips for people experiencing low vision.<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://uofmhealth.org/health-library/uq2622" target="_blank" rel="noopener">Michigan Medicine: Vision problems, living with poor eyesight.<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://vic.guidedogs.com.au/resources/about-low-vision/how-to-guide-someone" target="_blank" rel="noopener">Guide Dogs Victoria: How to guide someone with low vision.<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://www.aph.org/tips-for-inclusive-interactions" target="_blank" rel="noopener">American Printing House for the Blind: Tips for inclusive interactions.<span class="vh"> (opens in a new tab)</span></a></li></ol>
+    <ol><li><a href="https://www.aao.org/eyenet/article/use-straylight-to-plan-cataract-surgery" target="_blank" rel="noopener">American Academy of Ophthalmology, EyeNet: Use straylight to plan cataract surgery in retinal dystrophy patients.<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://msdmanuals.com/professional/eye-disorders/cataract/cataract" target="_blank" rel="noopener">MSD Manual Professional Version: Cataract.<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://medlineplus.gov/genetics/condition/retinitis-pigmentosa/" target="_blank" rel="noopener">MedlinePlus: Retinitis pigmentosa.<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8038429/" target="_blank" rel="noopener">Factors influencing contrast sensitivity function in eyes with mild cataract. Journal of Clinical Medicine, 2021.<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://www.rnib.org.uk/eye-health/eye-conditions/light-sensitivity" target="_blank" rel="noopener">RNIB: Light sensitivity (photophobia).<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1041666/" target="_blank" rel="noopener">Photoaversion in retinitis pigmentosa. British Journal of Ophthalmology, 1989.<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://www.cnib.ca/en/node/341" target="_blank" rel="noopener">CNIB: Tips for interacting with people who are blind or partially sighted.<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://lighthouseguild.org/?p=16057" target="_blank" rel="noopener">Lighthouse Guild: Practical tips for people experiencing low vision.<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://uofmhealth.org/health-library/uq2622" target="_blank" rel="noopener">Michigan Medicine: Vision problems, living with poor eyesight.<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://vic.guidedogs.com.au/resources/about-low-vision/how-to-guide-someone" target="_blank" rel="noopener">Guide Dogs Victoria: How to guide someone with low vision.<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://www.aph.org/tips-for-inclusive-interactions" target="_blank" rel="noopener">American Printing House for the Blind: Tips for inclusive interactions.<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://www.frontiersin.org/articles/10.3389/fnhum.2017.00387/full" target="_blank" rel="noopener">Authié CN, Berthoz A, Sahel JA, Safran AB. Adaptive gaze strategies for locomotion with constricted visual field. Frontiers in Human Neuroscience, 2017.<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8827791/" target="_blank" rel="noopener">Vongsachang H, Patel T, Kong X, Singh MS. Perimetric resilience in the retina: spatial distribution of preserved peripheral visual field loci in retinitis pigmentosa. Journal of Clinical and Translational Science, 2021.<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8857617/" target="_blank" rel="noopener">Patel TP, Vongsachang H, Schilling A, Kong X, Singh MS. Spatial characteristics of peripheral visual islands in retinitis pigmentosa. Investigative Ophthalmology &amp; Visual Science, 2022.<span class="vh"> (opens in a new tab)</span></a></li></ol>
   </section>
 </div>
 </main>
@@ -203,6 +240,6 @@
   </div>
 </footer>
 <script src="/assets/learn.js" defer></script>
-<script src="/assets/sim.js" defer></script>
+<script src="/assets/sim.js?v=20261204h" defer></script>
 </body>
 </html>
